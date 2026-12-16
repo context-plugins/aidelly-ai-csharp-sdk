@@ -11,6 +11,7 @@ Accessor: `client.WhiteLabel` · Source: `src/AidellyAi/Api/WhiteLabel.cs` · 2 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetWhiteLabelConfig(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `WhiteLabelConfigEnvelope`
+- **Result**: `Task<ApiResult<WhiteLabelConfigEnvelope, GetWhiteLabelConfigError>> GetWhiteLabelConfigAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWhiteLabelConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.WhiteLabel` · Source: `src/AidellyAi/Api/WhiteLabel.cs` · 2 
 - **Signature**: `UpdateWhiteLabelConfig(UpdateWhiteLabelConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `WhiteLabelConfigEnvelope`
+- **Result**: `Task<ApiResult<WhiteLabelConfigEnvelope, UpdateWhiteLabelConfigError>> UpdateWhiteLabelConfigAsResult(UpdateWhiteLabelConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWhiteLabelConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

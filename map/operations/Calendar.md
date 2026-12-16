@@ -12,6 +12,7 @@ Accessor: `client.Calendar` · Source: `src/AidellyAi/Api/Calendar.cs` · 6 oper
 - **Signature**: `CreateBulkFillJob(CreateBulkFillJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, CreateBulkFillJobError>> CreateBulkFillJobAsResult(CreateBulkFillJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateBulkFillJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Calendar` · Source: `src/AidellyAi/Api/Calendar.cs` · 6 oper
 - **Signature**: `DeleteCalendarEvent(DeleteCalendarEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, DeleteCalendarEventError>> DeleteCalendarEventAsResult(DeleteCalendarEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCalendarEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Calendar` · Source: `src/AidellyAi/Api/Calendar.cs` · 6 oper
 - **Signature**: `DeleteCalendarShareLink(DeleteCalendarShareLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `CalendarShareLinksResponse`
+- **Result**: `Task<ApiResult<CalendarShareLinksResponse, DeleteCalendarShareLinkError>> DeleteCalendarShareLinkAsResult(DeleteCalendarShareLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCalendarShareLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Calendar` · Source: `src/AidellyAi/Api/Calendar.cs` · 6 oper
 - **Signature**: `GetBulkFillJob(GetBulkFillJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, GetBulkFillJobError>> GetBulkFillJobAsResult(GetBulkFillJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBulkFillJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.Calendar` · Source: `src/AidellyAi/Api/Calendar.cs` · 6 oper
 - **Signature**: `ListCalendarEvents(ListCalendarEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ListCalendarEventsError>> ListCalendarEventsAsResult(ListCalendarEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCalendarEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +98,7 @@ Accessor: `client.Calendar` · Source: `src/AidellyAi/Api/Calendar.cs` · 6 oper
 - **Signature**: `UpdateCalendarEvent(UpdateCalendarEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, UpdateCalendarEventError>> UpdateCalendarEventAsResult(UpdateCalendarEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCalendarEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

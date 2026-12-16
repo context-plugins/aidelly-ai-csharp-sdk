@@ -12,6 +12,7 @@ Accessor: `client.Drafts` · Source: `src/AidellyAi/Api/Drafts.cs` · 5 operatio
 - **Signature**: `CreateDraft(CreateDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `DraftEnvelope`
+- **Result**: `Task<ApiResult<DraftEnvelope, CreateDraftError>> CreateDraftAsResult(CreateDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDraftError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Drafts` · Source: `src/AidellyAi/Api/Drafts.cs` · 5 operatio
 - **Signature**: `DeleteDraft(DeleteDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `GenericDeleteResponse`
+- **Result**: `Task<ApiResult<GenericDeleteResponse, DeleteDraftError>> DeleteDraftAsResult(DeleteDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDraftError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Drafts` · Source: `src/AidellyAi/Api/Drafts.cs` · 5 operatio
 - **Signature**: `GetDraft(GetDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DraftEnvelope`
+- **Result**: `Task<ApiResult<DraftEnvelope, GetDraftError>> GetDraftAsResult(GetDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDraftError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Drafts` · Source: `src/AidellyAi/Api/Drafts.cs` · 5 operatio
 - **Signature**: `ListDrafts(ListDraftsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `platform` ← `Platform`, `limit` ← `Limit`, `offset` ← `Offset`, `cursor` ← `Cursor`
 - **Returns**: `DraftListEnvelope`
+- **Result**: `Task<ApiResult<DraftListEnvelope, ListDraftsError>> ListDraftsAsResult(ListDraftsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDraftsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.Drafts` · Source: `src/AidellyAi/Api/Drafts.cs` · 5 operatio
 - **Signature**: `UpdateDraft(UpdateDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `DraftEnvelope`
+- **Result**: `Task<ApiResult<DraftEnvelope, UpdateDraftError>> UpdateDraftAsResult(UpdateDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDraftError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

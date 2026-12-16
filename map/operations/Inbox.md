@@ -12,6 +12,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Signature**: `CreateInboxAutomation(CreateInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, CreateInboxAutomationError>> CreateInboxAutomationAsResult(CreateInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateInboxAutomationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Signature**: `DeleteInboxAutomation(DeleteInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, DeleteInboxAutomationError>> DeleteInboxAutomationAsResult(DeleteInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteInboxAutomationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Signature**: `DraftInboxReply(DraftInboxReplyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, DraftInboxReplyError>> DraftInboxReplyAsResult(DraftInboxReplyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DraftInboxReplyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Signature**: `GetInboxLead(GetInboxLeadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, GetInboxLeadError>> GetInboxLeadAsResult(GetInboxLeadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInboxLeadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +80,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `ListInboxAutomations(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ListInboxAutomationsError>> ListInboxAutomationsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInboxAutomationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +96,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Signature**: `ListInboxItems(ListInboxItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ListInboxItemsError>> ListInboxItemsAsResult(ListInboxItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInboxItemsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -107,6 +113,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Signature**: `ListInboxLeads(ListInboxLeadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `stage` ← `Stage`, `since` ← `Since`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ListInboxLeadsError>> ListInboxLeadsAsResult(ListInboxLeadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInboxLeadsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -124,6 +131,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Signature**: `RespondInboxItem(RespondInboxItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, RespondInboxItemError>> RespondInboxItemAsResult(RespondInboxItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RespondInboxItemError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -140,6 +148,7 @@ Accessor: `client.Inbox` · Source: `src/AidellyAi/Api/Inbox.cs` · 9 operations
 - **Signature**: `UpdateInboxAutomation(UpdateInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, UpdateInboxAutomationError>> UpdateInboxAutomationAsResult(UpdateInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateInboxAutomationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

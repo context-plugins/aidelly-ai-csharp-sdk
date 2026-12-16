@@ -12,6 +12,7 @@ Accessor: `client.Media` · Source: `src/AidellyAi/Api/Media.cs` · 2 operations
 - **Signature**: `CreateMediaUploadUrl(CreateMediaUploadUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `MediaUploadEnvelope`
+- **Result**: `Task<ApiResult<MediaUploadEnvelope, CreateMediaUploadUrlError>> CreateMediaUploadUrlAsResult(CreateMediaUploadUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMediaUploadUrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Media` · Source: `src/AidellyAi/Api/Media.cs` · 2 operations
 - **Signature**: `UploadMedia(UploadMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `MediaDirectUploadEnvelope`
+- **Result**: `Task<ApiResult<MediaDirectUploadEnvelope, UploadMediaError>> UploadMediaAsResult(UploadMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UploadMediaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

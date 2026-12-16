@@ -12,6 +12,7 @@ Accessor: `client.Queues` · Source: `src/AidellyAi/Api/Queues.cs` · 3 operatio
 - **Signature**: `AddQueueItems(AddQueueItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `QueuesItemsResponse`
+- **Result**: `Task<ApiResult<QueuesItemsResponse, AddQueueItemsError>> AddQueueItemsAsResult(AddQueueItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddQueueItemsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Queues` · Source: `src/AidellyAi/Api/Queues.cs` · 3 operatio
 - **Signature**: `CreateQueue(CreateQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `QueuesResponseCreateQueue`
+- **Result**: `Task<ApiResult<QueuesResponseCreateQueue, CreateQueueError>> CreateQueueAsResult(CreateQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateQueueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Queues` · Source: `src/AidellyAi/Api/Queues.cs` · 3 operatio
 - **Signature**: `ListQueues(ListQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `offset` ← `Offset`, `cursor` ← `Cursor`
 - **Returns**: `QueuesResponse`
+- **Result**: `Task<ApiResult<QueuesResponse, ListQueuesError>> ListQueuesAsResult(ListQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListQueuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

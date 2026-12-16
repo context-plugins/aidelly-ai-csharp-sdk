@@ -6,8 +6,9 @@ namespace AidellyAi.Models;
 
 public record ErrorEnvelope
 {
+    [JsonInclude]
     [JsonPropertyName("success")]
-    public bool Success { get; } = false;
+    public bool Success { get; private init; } = false;
 
     [JsonPropertyName("request_id")]
     public required Guid RequestId { get; init; }

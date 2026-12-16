@@ -12,6 +12,7 @@ Accessor: `client.ApprovalSettings` · Source: `src/AidellyAi/Api/ApprovalSettin
 - **Signature**: `GetApprovalSettings(GetApprovalSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`
 - **Returns**: `WorkspacesApprovalSettingsResponse`
+- **Result**: `Task<ApiResult<WorkspacesApprovalSettingsResponse, RawError>> GetApprovalSettingsAsResult(GetApprovalSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.ApprovalSettings` · Source: `src/AidellyAi/Api/ApprovalSettin
 - **Signature**: `UpdateApprovalSettings(UpdateApprovalSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`, `IdempotencyKey`, `Body`
 - **Returns**: `WorkspacesApprovalSettingsResponseUpdateApprovalSettings`
+- **Result**: `Task<ApiResult<WorkspacesApprovalSettingsResponseUpdateApprovalSettings, RawError>> UpdateApprovalSettingsAsResult(UpdateApprovalSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -12,6 +12,7 @@ Accessor: `client.Approvals` · Source: `src/AidellyAi/Api/Approvals.cs` · 4 op
 - **Signature**: `ActionApprovalBatch(ActionApprovalBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ActionApprovalBatchError>> ActionApprovalBatchAsResult(ActionApprovalBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ActionApprovalBatchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Approvals` · Source: `src/AidellyAi/Api/Approvals.cs` · 4 op
 - **Signature**: `ActionApprovalItems(ActionApprovalItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ActionApprovalItemsError>> ActionApprovalItemsAsResult(ActionApprovalItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ActionApprovalItemsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.Approvals` · Source: `src/AidellyAi/Api/Approvals.cs` · 4 op
 - **Signature**: `GetApproval(GetApprovalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, GetApprovalError>> GetApprovalAsResult(GetApprovalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetApprovalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +63,7 @@ Accessor: `client.Approvals` · Source: `src/AidellyAi/Api/Approvals.cs` · 4 op
 - **Signature**: `ListApprovals(ListApprovalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `status` ← `Status`, `page` ← `Page`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ListApprovalsError>> ListApprovalsAsResult(ListApprovalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListApprovalsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

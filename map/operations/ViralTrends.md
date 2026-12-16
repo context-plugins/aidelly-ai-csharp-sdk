@@ -12,6 +12,7 @@ Accessor: `client.ViralTrends` · Source: `src/AidellyAi/Api/ViralTrends.cs` · 
 - **Signature**: `ListViralTrends(ListViralTrendsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `status` ← `Status`, `limit` ← `Limit`, `offset` ← `Offset`, `cursor` ← `Cursor`
 - **Returns**: `GenericListResponse`
+- **Result**: `Task<ApiResult<GenericListResponse, ListViralTrendsError>> ListViralTrendsAsResult(ListViralTrendsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListViralTrendsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

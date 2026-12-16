@@ -12,6 +12,7 @@ Accessor: `client.WebhooksApi` · Source: `src/AidellyAi/Api/WebhooksApi.cs` · 
 - **Signature**: `CreateWebhook(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `WebhookEnvelope`
+- **Result**: `Task<ApiResult<WebhookEnvelope, CreateWebhookError>> CreateWebhookAsResult(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.WebhooksApi` · Source: `src/AidellyAi/Api/WebhooksApi.cs` · 
 - **Signature**: `DeleteWebhook(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, DeleteWebhookError>> DeleteWebhookAsResult(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.WebhooksApi` · Source: `src/AidellyAi/Api/WebhooksApi.cs` · 
   - required: `Id`
 - **Query params (wire ← C#)**: `status` ← `Status`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `WebhooksDeliveriesResponse`
+- **Result**: `Task<ApiResult<WebhooksDeliveriesResponse, ListWebhookDeliveriesError>> ListWebhookDeliveriesAsResult(ListWebhookDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhookDeliveriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.WebhooksApi` · Source: `src/AidellyAi/Api/WebhooksApi.cs` · 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `ListWebhooks(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ListWebhooksError>> ListWebhooksAsResult(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhooksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

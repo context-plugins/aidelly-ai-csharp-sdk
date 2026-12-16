@@ -9,8 +9,9 @@ namespace AidellyAi.Models;
 
 public record UsageEnvelope
 {
+    [JsonInclude]
     [JsonPropertyName("success")]
-    public bool Success { get; } = true;
+    public bool Success { get; private init; } = true;
 
     [JsonPropertyName("request_id")]
     public required Guid RequestId { get; init; }

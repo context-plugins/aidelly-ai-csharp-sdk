@@ -62,6 +62,37 @@ public sealed class DestinationPresets
             cancellationToken);
 
     /// <summary>
+    /// Create a destination preset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DestinationPresetsResponseCreateDestinationPreset"/> of <see cref="CreateDestinationPresetError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a preset that applies per-channel transformations (caption templates,
+    /// hashtag swaps, UTM parameters, media offsets) when a post is published to
+    /// multiple accounts. Plan-gated by the workspace's subscription tier.
+    /// </remarks>
+    public Task<ApiResult<DestinationPresetsResponseCreateDestinationPreset, CreateDestinationPresetError>> CreateDestinationPresetAsResult(CreateDestinationPresetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/destination-presets"),
+            [],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DestinationPresetsResponseCreateDestinationPreset>(),
+            CreateDestinationPresetError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List destination presets
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +126,38 @@ public sealed class DestinationPresets
             cancellationToken);
 
     /// <summary>
+    /// List destination presets
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DestinationPresetsResponse"/> of <see cref="ListDestinationPresetsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists destination presets configured in the workspace. Presets define
+    /// fan-out rules for publishing a single post to multiple accounts and
+    /// platforms with per-channel transformations.
+    /// </remarks>
+    public Task<ApiResult<DestinationPresetsResponse, ListDestinationPresetsError>> ListDestinationPresetsAsResult(ListDestinationPresetsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/destination-presets"),
+            [],
+            [
+                new Param("limit", request.Limit),
+                new Param("offset", request.Offset),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DestinationPresetsResponse>(),
+            ListDestinationPresetsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Preview preset transformations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -110,6 +173,36 @@ public sealed class DestinationPresets
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/destination-presets/{id}/preview"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DestinationPresetsPreviewResponse>(),
+            PreviewDestinationPresetError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Preview preset transformations
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DestinationPresetsPreviewResponse"/> of <see cref="PreviewDestinationPresetError"/> instance.</returns>
+    /// <remarks>
+    /// Previews how a preset will transform a source post across its configured
+    /// channels. Returns the derived per-channel posts without publishing them.
+    /// </remarks>
+    public Task<ApiResult<DestinationPresetsPreviewResponse, PreviewDestinationPresetError>> PreviewDestinationPresetAsResult(PreviewDestinationPresetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/destination-presets/{id}/preview"),
             [new TemplateParam("id", request.Id)],
             [],

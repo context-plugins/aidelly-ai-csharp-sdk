@@ -53,4 +53,31 @@ public sealed class ImageEditor
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List saved image-editor outputs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GenericListResponse"/> of <see cref="ListImageEditorOutputsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the workspace's saved AI-generated and edited image outputs,
+    /// freshest first.
+    /// </remarks>
+    public Task<ApiResult<GenericListResponse, ListImageEditorOutputsError>> ListImageEditorOutputsAsResult(ListImageEditorOutputsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/image-editor/outputs"),
+            [],
+            [new Param("limit", request.Limit), new Param("cursor", request.Cursor)],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GenericListResponse>(),
+            ListImageEditorOutputsError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
 }

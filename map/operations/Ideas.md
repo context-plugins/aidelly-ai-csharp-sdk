@@ -12,6 +12,7 @@ Accessor: `client.Ideas` · Source: `src/AidellyAi/Api/Ideas.cs` · 2 operations
 - **Signature**: `CreateIdea(CreateIdeaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`
 - **Returns**: `IdeaEnvelope`
+- **Result**: `Task<ApiResult<IdeaEnvelope, CreateIdeaError>> CreateIdeaAsResult(CreateIdeaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateIdeaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Ideas` · Source: `src/AidellyAi/Api/Ideas.cs` · 2 operations
 - **Signature**: `ListIdeas(ListIdeasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include_archived` ← `IncludeArchived`
 - **Returns**: `IdeaListEnvelope`
+- **Result**: `Task<ApiResult<IdeaListEnvelope, ListIdeasError>> ListIdeasAsResult(ListIdeasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIdeasError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

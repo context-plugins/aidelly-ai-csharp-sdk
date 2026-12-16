@@ -60,6 +60,35 @@ public sealed class Reports
             cancellationToken);
 
     /// <summary>
+    /// Create report
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReportsResponseWithDataAsDataReportsResponse"/> of <see cref="CreateReportError"/> instance.</returns>
+    /// <remarks>
+    /// Create a report for a date range and synchronously build its analytics snapshot from the workspace's connected accounts. Retry-safe: a repeat call with the same idempotency_key returns the original result.
+    /// </remarks>
+    public Task<ApiResult<ReportsResponseWithDataAsDataReportsResponse, CreateReportError>> CreateReportAsResult(CreateReportRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/reports"),
+            [],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ReportsResponseWithDataAsDataReportsResponse>(),
+            CreateReportError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create report schedule
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -74,6 +103,35 @@ public sealed class Reports
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/reports/schedules"),
+            [],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ReportsSchedulesResponseCreateReportSchedule>(),
+            CreateReportScheduleError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create report schedule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReportsSchedulesResponseCreateReportSchedule"/> of <see cref="CreateReportScheduleError"/> instance.</returns>
+    /// <remarks>
+    /// Create a new report schedule. Soft-capped at 10 active schedules per workspace.
+    /// </remarks>
+    public Task<ApiResult<ReportsSchedulesResponseCreateReportSchedule, CreateReportScheduleError>> CreateReportScheduleAsResult(CreateReportScheduleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/reports/schedules"),
             [],
             [],
@@ -120,6 +178,35 @@ public sealed class Reports
             cancellationToken);
 
     /// <summary>
+    /// Delete (soft-delete) report schedule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReportsSchedulesResponseDeleteReportSchedule"/> of <see cref="DeleteReportScheduleError"/> instance.</returns>
+    /// <remarks>
+    /// Soft-delete a report schedule (sets active=false, idempotent).
+    /// </remarks>
+    public Task<ApiResult<ReportsSchedulesResponseDeleteReportSchedule, DeleteReportScheduleError>> DeleteReportScheduleAsResult(DeleteReportScheduleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/reports/schedules/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<ReportsSchedulesResponseDeleteReportSchedule>(),
+            DeleteReportScheduleError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get report by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -134,6 +221,32 @@ public sealed class Reports
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/reports/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ReportsResponseWithDataAsDataReportsResponse>(),
+            GetReportError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get report by ID
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReportsResponseWithDataAsDataReportsResponse"/> of <see cref="GetReportError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a single report by ID (workspace-scoped).
+    /// </remarks>
+    public Task<ApiResult<ReportsResponseWithDataAsDataReportsResponse, GetReportError>> GetReportAsResult(GetReportRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/reports/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -174,6 +287,32 @@ public sealed class Reports
             cancellationToken);
 
     /// <summary>
+    /// Get schedule by ID
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReportsSchedulesResponseGetReportSchedule"/> of <see cref="GetReportScheduleError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a single report schedule by ID (workspace-scoped).
+    /// </remarks>
+    public Task<ApiResult<ReportsSchedulesResponseGetReportSchedule, GetReportScheduleError>> GetReportScheduleAsResult(GetReportScheduleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/reports/schedules/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ReportsSchedulesResponseGetReportSchedule>(),
+            GetReportScheduleError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List report schedules
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -188,6 +327,37 @@ public sealed class Reports
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/reports/schedules"),
+            [],
+            [
+                new Param("limit", request.Limit),
+                new Param("offset", request.Offset),
+                new Param("active", request.Active),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ReportsSchedulesResponse>(),
+            ListReportSchedulesError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List report schedules
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReportsSchedulesResponse"/> of <see cref="ListReportSchedulesError"/> instance.</returns>
+    /// <remarks>
+    /// List all report schedules in the workspace with pagination and active status filtering.
+    /// </remarks>
+    public Task<ApiResult<ReportsSchedulesResponse, ListReportSchedulesError>> ListReportSchedulesAsResult(ListReportSchedulesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/reports/schedules"),
             [],
             [
@@ -237,6 +407,36 @@ public sealed class Reports
             cancellationToken);
 
     /// <summary>
+    /// List workspace reports
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReportsResponse"/> of <see cref="ListReportsError"/> instance.</returns>
+    /// <remarks>
+    /// List all reports in the workspace with pagination.
+    /// </remarks>
+    public Task<ApiResult<ReportsResponse, ListReportsError>> ListReportsAsResult(ListReportsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/reports"),
+            [],
+            [
+                new Param("limit", request.Limit),
+                new Param("offset", request.Offset),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ReportsResponse>(),
+            ListReportsError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update report schedule
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -251,6 +451,35 @@ public sealed class Reports
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/reports/schedules/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ReportsSchedulesResponseUpdateReportSchedule>(),
+            UpdateReportScheduleError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update report schedule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReportsSchedulesResponseUpdateReportSchedule"/> of <see cref="UpdateReportScheduleError"/> instance.</returns>
+    /// <remarks>
+    /// Update a report schedule (idempotent).
+    /// </remarks>
+    public Task<ApiResult<ReportsSchedulesResponseUpdateReportSchedule, UpdateReportScheduleError>> UpdateReportScheduleAsResult(UpdateReportScheduleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/reports/schedules/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

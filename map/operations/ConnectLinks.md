@@ -12,6 +12,7 @@ Accessor: `client.ConnectLinks` · Source: `src/AidellyAi/Api/ConnectLinks.cs` �
 - **Signature**: `CreateConnectLink(CreateConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`
 - **Returns**: `GenericResponse`
+- **Result**: `Task<ApiResult<GenericResponse, CreateConnectLinkError>> CreateConnectLinkAsResult(CreateConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateConnectLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.ConnectLinks` · Source: `src/AidellyAi/Api/ConnectLinks.cs` �
 - **Signature**: `ListConnectLinkConnections(ListConnectLinkConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GenericListResponse`
+- **Result**: `Task<ApiResult<GenericListResponse, ListConnectLinkConnectionsError>> ListConnectLinkConnectionsAsResult(ListConnectLinkConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListConnectLinkConnectionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.ConnectLinks` · Source: `src/AidellyAi/Api/ConnectLinks.cs` �
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `ListConnectLinks(ListConnectLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GenericListResponse`
+- **Result**: `Task<ApiResult<GenericListResponse, ListConnectLinksError>> ListConnectLinksAsResult(ListConnectLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListConnectLinksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +63,7 @@ Accessor: `client.ConnectLinks` · Source: `src/AidellyAi/Api/ConnectLinks.cs` �
 - **Signature**: `RevokeConnectLink(RevokeConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `GenericResponse`
+- **Result**: `Task<ApiResult<GenericResponse, RevokeConnectLinkError>> RevokeConnectLinkAsResult(RevokeConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeConnectLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +80,7 @@ Accessor: `client.ConnectLinks` · Source: `src/AidellyAi/Api/ConnectLinks.cs` �
 - **Signature**: `UpdateConnectLink(UpdateConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `GenericResponse`
+- **Result**: `Task<ApiResult<GenericResponse, UpdateConnectLinkError>> UpdateConnectLinkAsResult(UpdateConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateConnectLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

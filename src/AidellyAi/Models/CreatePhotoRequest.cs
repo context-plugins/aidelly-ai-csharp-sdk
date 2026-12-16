@@ -22,8 +22,9 @@ public record CreatePhotoRequest
     /// <summary>
     /// Currently only google_business is supported.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("platform")]
-    public string Platform { get; } = "google_business";
+    public string Platform { get; private init; } = "google_business";
 
     /// <summary>
     /// For <c>google_business</c>, the location resource name to upload to —

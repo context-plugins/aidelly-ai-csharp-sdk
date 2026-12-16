@@ -12,6 +12,7 @@ Accessor: `client.Competitors` · Source: `src/AidellyAi/Api/Competitors.cs` · 
 - **Signature**: `AddCompetitor(AddCompetitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `GenericResponse`
+- **Result**: `Task<ApiResult<GenericResponse, AddCompetitorError>> AddCompetitorAsResult(AddCompetitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddCompetitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Competitors` · Source: `src/AidellyAi/Api/Competitors.cs` · 
 - **Signature**: `ListCompetitors(ListCompetitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include_archived` ← `IncludeArchived`
 - **Returns**: `GenericListResponse`
+- **Result**: `Task<ApiResult<GenericListResponse, ListCompetitorsError>> ListCompetitorsAsResult(ListCompetitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCompetitorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

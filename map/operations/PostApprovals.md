@@ -12,6 +12,7 @@ Accessor: `client.PostApprovals` · Source: `src/AidellyAi/Api/PostApprovals.cs`
 - **Signature**: `ActionPostApproval(ActionPostApprovalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `PostsApprovalsResponseActionPostApproval`
+- **Result**: `Task<ApiResult<PostsApprovalsResponseActionPostApproval, RawError>> ActionPostApprovalAsResult(ActionPostApprovalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.PostApprovals` · Source: `src/AidellyAi/Api/PostApprovals.cs`
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `ListPendingApprovals(ListPendingApprovalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PostsApprovalsResponse`
+- **Result**: `Task<ApiResult<PostsApprovalsResponse, RawError>> ListPendingApprovalsAsResult(ListPendingApprovalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -38,6 +40,7 @@ Accessor: `client.PostApprovals` · Source: `src/AidellyAi/Api/PostApprovals.cs`
 - **Signature**: `ListPostApprovalEvents(ListPostApprovalEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PostsApprovalsEventsResponse`
+- **Result**: `Task<ApiResult<PostsApprovalsEventsResponse, RawError>> ListPostApprovalEventsAsResult(ListPostApprovalEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

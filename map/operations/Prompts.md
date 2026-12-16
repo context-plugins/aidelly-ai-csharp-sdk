@@ -12,6 +12,7 @@ Accessor: `client.Prompts` · Source: `src/AidellyAi/Api/Prompts.cs` · 2 operat
 - **Signature**: `ListPrompts(ListPromptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ListPromptsError>> ListPromptsAsResult(ListPromptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPromptsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Prompts` · Source: `src/AidellyAi/Api/Prompts.cs` · 2 operat
 - **Signature**: `RunPrompt(RunPromptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, RunPromptError>> RunPromptAsResult(RunPromptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RunPromptError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

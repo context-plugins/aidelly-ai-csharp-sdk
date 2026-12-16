@@ -61,4 +61,36 @@ public sealed class BrandInterview
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Generate a Brand Interview question track
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IdeasInterviewQuestionsResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Public API preview. Returns a brand-aware list of interview
+    /// questions for the current workspace. Default count is 8. The
+    /// client walks the user through them one at a time and POSTs each
+    /// answer to /ideas as a new idea with <c>origin = brand_interview</c>.
+    /// </remarks>
+    public Task<ApiResult<IdeasInterviewQuestionsResponse, RawError>> GenerateBrandInterviewQuestionsAsResult(GenerateBrandInterviewQuestionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/ideas/interview/questions"),
+            [],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IdeasInterviewQuestionsResponse>(),
+            RawErrorResponse.Instance,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
 }

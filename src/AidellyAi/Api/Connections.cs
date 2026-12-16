@@ -55,4 +55,33 @@ public sealed class Connections
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List social connections
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SocialConnectionsEnvelope"/> of <see cref="ListSocialConnectionsError"/> instance.</returns>
+    /// <remarks>
+    /// List available social connections for publishing.
+    /// </remarks>
+    public Task<ApiResult<SocialConnectionsEnvelope, ListSocialConnectionsError>> ListSocialConnectionsAsResult(ListSocialConnectionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/social-connections"),
+            [],
+            [],
+            [
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+                new HeaderParam("x-aidelly-brand-id", request.XAidellyBrandId),
+            ],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<SocialConnectionsEnvelope>(),
+            ListSocialConnectionsError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
 }

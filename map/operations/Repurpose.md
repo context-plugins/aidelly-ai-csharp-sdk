@@ -12,6 +12,7 @@ Accessor: `client.Repurpose` · Source: `src/AidellyAi/Api/Repurpose.cs` · 3 op
 - **Signature**: `CreateRepurposeJob(CreateRepurposeJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `RepurposeJobEnvelope`
+- **Result**: `Task<ApiResult<RepurposeJobEnvelope, CreateRepurposeJobError>> CreateRepurposeJobAsResult(CreateRepurposeJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRepurposeJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 402, 403, 429, 500, 502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Repurpose` · Source: `src/AidellyAi/Api/Repurpose.cs` · 3 op
 - **Signature**: `GetRepurposeJob(GetRepurposeJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `RepurposeJobEnvelope`
+- **Result**: `Task<ApiResult<RepurposeJobEnvelope, GetRepurposeJobError>> GetRepurposeJobAsResult(GetRepurposeJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRepurposeJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Repurpose` · Source: `src/AidellyAi/Api/Repurpose.cs` · 3 op
 - **Signature**: `ListRepurposeJobs(ListRepurposeJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `RepurposeJobListEnvelope`
+- **Result**: `Task<ApiResult<RepurposeJobListEnvelope, ListRepurposeJobsError>> ListRepurposeJobsAsResult(ListRepurposeJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRepurposeJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

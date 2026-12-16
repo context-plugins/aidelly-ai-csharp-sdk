@@ -11,6 +11,7 @@ Accessor: `client.Bio` · Source: `src/AidellyAi/Api/Bio.cs` · 1 operation
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetBioPage(GetBioPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GenericResponse`
+- **Result**: `Task<ApiResult<GenericResponse, GetBioPageError>> GetBioPageAsResult(GetBioPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBioPageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

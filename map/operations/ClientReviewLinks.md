@@ -12,6 +12,7 @@ Accessor: `client.ClientReviewLinks` · Source: `src/AidellyAi/Api/ClientReviewL
 - **Signature**: `CreateClientReviewLink(CreateClientReviewLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `ClientReviewLinksResponseCreateClientReviewLink`
+- **Result**: `Task<ApiResult<ClientReviewLinksResponseCreateClientReviewLink, CreateClientReviewLinkError>> CreateClientReviewLinkAsResult(CreateClientReviewLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateClientReviewLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.ClientReviewLinks` · Source: `src/AidellyAi/Api/ClientReviewL
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `ListClientReviewLinks(ListClientReviewLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ClientReviewLinksResponse`
+- **Result**: `Task<ApiResult<ClientReviewLinksResponse, ListClientReviewLinksError>> ListClientReviewLinksAsResult(ListClientReviewLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListClientReviewLinksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.ClientReviewLinks` · Source: `src/AidellyAi/Api/ClientReviewL
 - **Signature**: `RevokeClientReviewLink(RevokeClientReviewLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `ClientReviewLinksResponseRevokeClientReviewLink`
+- **Result**: `Task<ApiResult<ClientReviewLinksResponseRevokeClientReviewLink, RevokeClientReviewLinkError>> RevokeClientReviewLinkAsResult(RevokeClientReviewLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeClientReviewLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

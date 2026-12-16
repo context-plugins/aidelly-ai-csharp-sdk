@@ -62,6 +62,36 @@ public sealed class Queues
             cancellationToken);
 
     /// <summary>
+    /// Add items to queue
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="QueuesItemsResponse"/> of <see cref="AddQueueItemsError"/> instance.</returns>
+    /// <remarks>
+    /// Adds one or more content items to the tail of a queue. Items are
+    /// published at the next available slot after being added.
+    /// </remarks>
+    public Task<ApiResult<QueuesItemsResponse, AddQueueItemsError>> AddQueueItemsAsResult(AddQueueItemsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/queues/{id}/items"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<QueuesItemsResponse>(),
+            AddQueueItemsError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create a new queue
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -93,6 +123,36 @@ public sealed class Queues
             cancellationToken);
 
     /// <summary>
+    /// Create a new queue
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="QueuesResponseCreateQueue"/> of <see cref="CreateQueueError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new queue for distributing content across recurring time slots.
+    /// Plan-gated by the workspace's subscription tier.
+    /// </remarks>
+    public Task<ApiResult<QueuesResponseCreateQueue, CreateQueueError>> CreateQueueAsResult(CreateQueueRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/queues"),
+            [],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<QueuesResponseCreateQueue>(),
+            CreateQueueError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List workspace queues
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -108,6 +168,37 @@ public sealed class Queues
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/queues"),
+            [],
+            [
+                new Param("limit", request.Limit),
+                new Param("offset", request.Offset),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<QueuesResponse>(),
+            ListQueuesError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List workspace queues
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="QueuesResponse"/> of <see cref="ListQueuesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all queues configured for the workspace. Queues distribute
+    /// content across recurring weekly time slots.
+    /// </remarks>
+    public Task<ApiResult<QueuesResponse, ListQueuesError>> ListQueuesAsResult(ListQueuesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/queues"),
             [],
             [

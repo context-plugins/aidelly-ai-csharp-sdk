@@ -12,6 +12,7 @@ Accessor: `client.Photos` · Source: `src/AidellyAi/Api/Photos.cs` · 1 operatio
 - **Signature**: `CreatePhoto(CreatePhotoOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `CreatePhotoResponse`
+- **Result**: `Task<ApiResult<CreatePhotoResponse, CreatePhotoError>> CreatePhotoAsResult(CreatePhotoOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePhotoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 409, 429, 500, 502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

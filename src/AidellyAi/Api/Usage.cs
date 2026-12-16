@@ -56,6 +56,33 @@ public sealed class Usage
             cancellationToken);
 
     /// <summary>
+    /// Get AI credit balance snapshot
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AiCreditBalanceEnvelope"/> of <see cref="GetAiCreditBalanceError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the workspace's current AI credit balance and allocation details.
+    /// Includes plan credits, trial credits, purchased credits, and usage metrics.
+    /// No query parameters required; scoped to the authenticated user's workspace
+    /// (via X-Aidelly-Workspace-Id header or workspace-scoped API key).
+    /// </remarks>
+    public Task<ApiResult<AiCreditBalanceEnvelope, GetAiCreditBalanceError>> GetAiCreditBalanceAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/ai-credits"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<AiCreditBalanceEnvelope>(),
+            GetAiCreditBalanceError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Usage summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +97,32 @@ public sealed class Usage
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/usage"),
+            [],
+            [new Param("from", request.From?.ToIso8601()), new Param("to", request.To?.ToIso8601())],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<UsageEnvelope>(),
+            GetUsageError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Usage summary
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UsageEnvelope"/> of <see cref="GetUsageError"/> instance.</returns>
+    /// <remarks>
+    /// Get usage metrics and current plan-aware limits for the API key.
+    /// </remarks>
+    public Task<ApiResult<UsageEnvelope, GetUsageError>> GetUsageAsResult(GetUsageRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/usage"),
             [],
             [new Param("from", request.From?.ToIso8601()), new Param("to", request.To?.ToIso8601())],

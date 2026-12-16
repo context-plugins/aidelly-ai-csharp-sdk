@@ -12,6 +12,7 @@ Accessor: `client.Ecommerce` · Source: `src/AidellyAi/Api/Ecommerce.cs` · 6 op
 - **Signature**: `ConnectEcommerceStore(ConnectEcommerceStoreOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `EcommerceStoresResponseWithDataAsEcommerceStore`
+- **Result**: `Task<ApiResult<EcommerceStoresResponseWithDataAsEcommerceStore, ConnectEcommerceStoreError>> ConnectEcommerceStoreAsResult(ConnectEcommerceStoreOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ConnectEcommerceStoreError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Ecommerce` · Source: `src/AidellyAi/Api/Ecommerce.cs` · 6 op
 - **Signature**: `DisconnectEcommerceStore(DisconnectEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `EcommerceStoresResponseDisconnectEcommerceStore`
+- **Result**: `Task<ApiResult<EcommerceStoresResponseDisconnectEcommerceStore, DisconnectEcommerceStoreError>> DisconnectEcommerceStoreAsResult(DisconnectEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisconnectEcommerceStoreError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Ecommerce` · Source: `src/AidellyAi/Api/Ecommerce.cs` · 6 op
 - **Signature**: `GetEcommerceStore(GetEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `EcommerceStoresResponseWithDataAsEcommerceStore`
+- **Result**: `Task<ApiResult<EcommerceStoresResponseWithDataAsEcommerceStore, GetEcommerceStoreError>> GetEcommerceStoreAsResult(GetEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEcommerceStoreError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Ecommerce` · Source: `src/AidellyAi/Api/Ecommerce.cs` · 6 op
 - **Signature**: `ListEcommerceProducts(ListEcommerceProductsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `store_id` ← `StoreId`, `q` ← `Q`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `EcommerceProductsResponse`
+- **Result**: `Task<ApiResult<EcommerceProductsResponse, RawError>> ListEcommerceProductsAsResult(ListEcommerceProductsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -73,6 +77,7 @@ Accessor: `client.Ecommerce` · Source: `src/AidellyAi/Api/Ecommerce.cs` · 6 op
 - **Auth**: `options.BearerAuth`
 - **Signature**: `ListEcommerceStores(ListEcommerceStoresRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `EcommerceStoresResponse`
+- **Result**: `Task<ApiResult<EcommerceStoresResponse, ListEcommerceStoresError>> ListEcommerceStoresAsResult(ListEcommerceStoresRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEcommerceStoresError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -89,6 +94,7 @@ Accessor: `client.Ecommerce` · Source: `src/AidellyAi/Api/Ecommerce.cs` · 6 op
 - **Signature**: `SyncEcommerceStore(SyncEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `EcommerceStoresSyncResponse`
+- **Result**: `Task<ApiResult<EcommerceStoresSyncResponse, RawError>> SyncEcommerceStoreAsResult(SyncEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

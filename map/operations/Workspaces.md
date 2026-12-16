@@ -12,6 +12,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Signature**: `CreateWorkspace(CreateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `WorkspacesResponse`
+- **Result**: `Task<ApiResult<WorkspacesResponse, CreateWorkspaceError>> CreateWorkspaceAsResult(CreateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
   - required: `WorkspaceId`, `ConfirmName`, `IdempotencyKey`
 - **Query params (wire ← C#)**: `confirm_name` ← `ConfirmName`, `reason` ← `Reason`
 - **Returns**: `WorkspacesResponseDeleteWorkspace`
+- **Result**: `Task<ApiResult<WorkspacesResponseDeleteWorkspace, DeleteWorkspaceError>> DeleteWorkspaceAsResult(DeleteWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Signature**: `GetAgencyOverview(GetAgencyOverviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `tz` ← `Tz`
 - **Returns**: `AgencyOverviewResponse`
+- **Result**: `Task<ApiResult<AgencyOverviewResponse, GetAgencyOverviewError>> GetAgencyOverviewAsResult(GetAgencyOverviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAgencyOverviewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Signature**: `GetWorkspace(GetWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`
 - **Returns**: `WorkspacesResponseGetWorkspace`
+- **Result**: `Task<ApiResult<WorkspacesResponseGetWorkspace, GetWorkspaceError>> GetWorkspaceAsResult(GetWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Signature**: `InviteWorkspaceMember(InviteWorkspaceMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`, `IdempotencyKey`, `Body`
 - **Returns**: `WorkspacesInvitationsResponse`
+- **Result**: `Task<ApiResult<WorkspacesInvitationsResponse, InviteWorkspaceMemberError>> InviteWorkspaceMemberAsResult(InviteWorkspaceMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InviteWorkspaceMemberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Signature**: `ListWorkspaceMembers(ListWorkspaceMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`
 - **Returns**: `WorkspacesMembersResponse`
+- **Result**: `Task<ApiResult<WorkspacesMembersResponse, ListWorkspaceMembersError>> ListWorkspaceMembersAsResult(ListWorkspaceMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWorkspaceMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +116,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `ListWorkspaces(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `WorkspacesEnvelope`
+- **Result**: `Task<ApiResult<WorkspacesEnvelope, ListWorkspacesError>> ListWorkspacesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWorkspacesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -126,6 +133,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
   - required: `WorkspaceId`, `UserId`, `IdempotencyKey`
 - **Query params (wire ← C#)**: `user_id` ← `UserId`
 - **Returns**: `WorkspacesMembersResponseRemoveWorkspaceMember`
+- **Result**: `Task<ApiResult<WorkspacesMembersResponseRemoveWorkspaceMember, RemoveWorkspaceMemberError>> RemoveWorkspaceMemberAsResult(RemoveWorkspaceMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveWorkspaceMemberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -142,6 +150,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Signature**: `RevokeWorkspaceInvitation(RevokeWorkspaceInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`, `IdempotencyKey`, `Body`
 - **Returns**: `WorkspacesInvitationsResponseRevokeWorkspaceInvitation`
+- **Result**: `Task<ApiResult<WorkspacesInvitationsResponseRevokeWorkspaceInvitation, RevokeWorkspaceInvitationError>> RevokeWorkspaceInvitationAsResult(RevokeWorkspaceInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeWorkspaceInvitationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -159,6 +168,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Signature**: `UpdateWorkspace(UpdateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`, `IdempotencyKey`, `Body`
 - **Returns**: `WorkspacesResponseUpdateWorkspace`
+- **Result**: `Task<ApiResult<WorkspacesResponseUpdateWorkspace, UpdateWorkspaceError>> UpdateWorkspaceAsResult(UpdateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -176,6 +186,7 @@ Accessor: `client.Workspaces` · Source: `src/AidellyAi/Api/Workspaces.cs` · 11
 - **Signature**: `UpdateWorkspaceMember(UpdateWorkspaceMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`, `IdempotencyKey`, `Body`
 - **Returns**: `WorkspacesMembersResponseUpdateWorkspaceMember`
+- **Result**: `Task<ApiResult<WorkspacesMembersResponseUpdateWorkspaceMember, UpdateWorkspaceMemberError>> UpdateWorkspaceMemberAsResult(UpdateWorkspaceMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWorkspaceMemberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

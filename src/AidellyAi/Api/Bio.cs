@@ -53,4 +53,31 @@ public sealed class Bio
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get the workspace's link-in-bio page
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GenericResponse"/> of <see cref="GetBioPageError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the bio page configuration, ordered blocks, public URL, and
+    /// email-signup count. Creates an empty page on first access.
+    /// </remarks>
+    public Task<ApiResult<GenericResponse, GetBioPageError>> GetBioPageAsResult(GetBioPageRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/bio"),
+            [],
+            [],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GenericResponse>(),
+            GetBioPageError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
 }

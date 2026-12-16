@@ -58,6 +58,32 @@ public sealed class ApprovalSettings
             cancellationToken);
 
     /// <summary>
+    /// Get the workspace's approval settings
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="WorkspacesApprovalSettingsResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Read the workspace's approval settings for member submissions and owner review. Read-only.
+    /// </remarks>
+    public Task<ApiResult<WorkspacesApprovalSettingsResponse, RawError>> GetApprovalSettingsAsResult(GetApprovalSettingsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/workspaces/{workspaceId}/approval-settings"),
+            [new TemplateParam("workspaceId", request.WorkspaceId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<WorkspacesApprovalSettingsResponse>(),
+            RawErrorResponse.Instance,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update the workspace's approval settings
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -73,6 +99,33 @@ public sealed class ApprovalSettings
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/workspaces/{workspaceId}/approval-settings"),
+            [new TemplateParam("workspaceId", request.WorkspaceId)],
+            [],
+            [new HeaderParam("Idempotency-Key", request.IdempotencyKey)],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<WorkspacesApprovalSettingsResponseUpdateApprovalSettings>(),
+            RawErrorResponse.Instance,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update the workspace's approval settings
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="WorkspacesApprovalSettingsResponseUpdateApprovalSettings"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Public API preview. Workspace settings editors may update team approval
+    /// fields. Only the workspace owner may update <c>requireOwnerReview</c>.
+    /// </remarks>
+    public Task<ApiResult<WorkspacesApprovalSettingsResponseUpdateApprovalSettings, RawError>> UpdateApprovalSettingsAsResult(UpdateApprovalSettingsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/workspaces/{workspaceId}/approval-settings"),
             [new TemplateParam("workspaceId", request.WorkspaceId)],
             [],

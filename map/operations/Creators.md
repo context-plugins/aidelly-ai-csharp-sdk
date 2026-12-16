@@ -12,6 +12,7 @@ Accessor: `client.Creators` · Source: `src/AidellyAi/Api/Creators.cs` · 2 oper
 - **Signature**: `AddCreator(AddCreatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `GenericResponse`
+- **Result**: `Task<ApiResult<GenericResponse, AddCreatorError>> AddCreatorAsResult(AddCreatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddCreatorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Creators` · Source: `src/AidellyAi/Api/Creators.cs` · 2 oper
 - **Signature**: `ListCreators(ListCreatorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include_archived` ← `IncludeArchived`, `platform` ← `Platform`
 - **Returns**: `GenericListResponse`
+- **Result**: `Task<ApiResult<GenericListResponse, ListCreatorsError>> ListCreatorsAsResult(ListCreatorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCreatorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

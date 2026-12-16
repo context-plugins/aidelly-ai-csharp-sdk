@@ -12,6 +12,7 @@ Accessor: `client.Analytics` · Source: `src/AidellyAi/Api/Analytics.cs` · 5 op
 - **Signature**: `GetAnalyticsSummary(GetAnalyticsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `timeframe` ← `Timeframe`, `startDate` ← `StartDate`, `endDate` ← `EndDate`, `includeInsights` ← `IncludeInsights`, `includeActivity` ← `IncludeActivity`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, GetAnalyticsSummaryError>> GetAnalyticsSummaryAsResult(GetAnalyticsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAnalyticsSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Analytics` · Source: `src/AidellyAi/Api/Analytics.cs` · 5 op
   - required: `From`, `To`
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `platforms` ← `Platforms`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, GetAnalyticsUnifiedError>> GetAnalyticsUnifiedAsResult(GetAnalyticsUnifiedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAnalyticsUnifiedError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Analytics` · Source: `src/AidellyAi/Api/Analytics.cs` · 5 op
 - **Signature**: `ListAnalyticsInsights(ListAnalyticsInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `platforms` ← `Platforms`, `limit` ← `Limit`, `type` ← `Type`, `dismissed` ← `Dismissed`, `cursor` ← `Cursor`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, ListAnalyticsInsightsError>> ListAnalyticsInsightsAsResult(ListAnalyticsInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAnalyticsInsightsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Analytics` · Source: `src/AidellyAi/Api/Analytics.cs` · 5 op
 - **Signature**: `RegenerateAnalyticsInsights(RegenerateAnalyticsInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, RegenerateAnalyticsInsightsError>> RegenerateAnalyticsInsightsAsResult(RegenerateAnalyticsInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegenerateAnalyticsInsightsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.Analytics` · Source: `src/AidellyAi/Api/Analytics.cs` · 5 op
 - **Signature**: `UpdateAnalyticsInsight(UpdateAnalyticsInsightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, UpdateAnalyticsInsightError>> UpdateAnalyticsInsightAsResult(UpdateAnalyticsInsightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAnalyticsInsightError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

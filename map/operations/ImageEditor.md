@@ -12,6 +12,7 @@ Accessor: `client.ImageEditor` · Source: `src/AidellyAi/Api/ImageEditor.cs` · 
 - **Signature**: `ListImageEditorOutputs(ListImageEditorOutputsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `GenericListResponse`
+- **Result**: `Task<ApiResult<GenericListResponse, ListImageEditorOutputsError>> ListImageEditorOutputsAsResult(ListImageEditorOutputsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListImageEditorOutputsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

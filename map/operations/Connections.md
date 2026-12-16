@@ -11,6 +11,7 @@ Accessor: `client.Connections` · Source: `src/AidellyAi/Api/Connections.cs` · 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `ListSocialConnections(ListSocialConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SocialConnectionsEnvelope`
+- **Result**: `Task<ApiResult<SocialConnectionsEnvelope, ListSocialConnectionsError>> ListSocialConnectionsAsResult(ListSocialConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSocialConnectionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

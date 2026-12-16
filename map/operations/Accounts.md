@@ -12,6 +12,7 @@ Accessor: `client.Accounts` · Source: `src/AidellyAi/Api/Accounts.cs` · 3 oper
 - **Signature**: `ListAccounts(ListAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAidellyWorkspaceId`
 - **Returns**: `AccountsEnvelope`
+- **Result**: `Task<ApiResult<AccountsEnvelope, ListAccountsError>> ListAccountsAsResult(ListAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAccountsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Accounts` · Source: `src/AidellyAi/Api/Accounts.cs` · 3 oper
   - required: `XAidellyWorkspaceId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `outcome` ← `Outcome`, `cursor` ← `Cursor`
 - **Returns**: `ConnectionAttemptsResponse`
+- **Result**: `Task<ApiResult<ConnectionAttemptsResponse, ListConnectionAttemptsError>> ListConnectionAttemptsAsResult(ListConnectionAttemptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListConnectionAttemptsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Accounts` · Source: `src/AidellyAi/Api/Accounts.cs` · 3 oper
   - required: `XAidellyWorkspaceId`
 - **Query params (wire ← C#)**: `page_size` ← `PageSize`, `bookmark` ← `Bookmark`
 - **Returns**: `AccountsPinterestBoardsResponse`
+- **Result**: `Task<ApiResult<AccountsPinterestBoardsResponse, ListPinterestBoardsError>> ListPinterestBoardsAsResult(ListPinterestBoardsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPinterestBoardsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

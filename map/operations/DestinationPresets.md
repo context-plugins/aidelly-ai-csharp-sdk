@@ -12,6 +12,7 @@ Accessor: `client.DestinationPresets` · Source: `src/AidellyAi/Api/DestinationP
 - **Signature**: `CreateDestinationPreset(CreateDestinationPresetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `DestinationPresetsResponseCreateDestinationPreset`
+- **Result**: `Task<ApiResult<DestinationPresetsResponseCreateDestinationPreset, CreateDestinationPresetError>> CreateDestinationPresetAsResult(CreateDestinationPresetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDestinationPresetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.DestinationPresets` · Source: `src/AidellyAi/Api/DestinationP
 - **Signature**: `ListDestinationPresets(ListDestinationPresetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `offset` ← `Offset`, `cursor` ← `Cursor`
 - **Returns**: `DestinationPresetsResponse`
+- **Result**: `Task<ApiResult<DestinationPresetsResponse, ListDestinationPresetsError>> ListDestinationPresetsAsResult(ListDestinationPresetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDestinationPresetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.DestinationPresets` · Source: `src/AidellyAi/Api/DestinationP
 - **Signature**: `PreviewDestinationPreset(PreviewDestinationPresetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `DestinationPresetsPreviewResponse`
+- **Result**: `Task<ApiResult<DestinationPresetsPreviewResponse, PreviewDestinationPresetError>> PreviewDestinationPresetAsResult(PreviewDestinationPresetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewDestinationPresetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `BulkCreatePosts(BulkCreatePostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `BulkPostsEnvelope`
+- **Result**: `Task<ApiResult<BulkPostsEnvelope, BulkCreatePostsError>> BulkCreatePostsAsResult(BulkCreatePostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkCreatePostsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `CancelPost(CancelPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `PostEnvelope`
+- **Result**: `Task<ApiResult<PostEnvelope, CancelPostError>> CancelPostAsResult(CancelPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelPostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `CreatePost(CreatePostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `PostEnvelope`
+- **Result**: `Task<ApiResult<PostEnvelope, CreatePostError>> CreatePostAsResult(CreatePostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `CreatePostComment(CreatePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `CommentEnvelope`
+- **Result**: `Task<ApiResult<CommentEnvelope, CreatePostCommentError>> CreatePostCommentAsResult(CreatePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePostCommentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `DeletePostComment(DeletePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `CommentId`, `IdempotencyKey`
 - **Returns**: `PostsCommentsResponse`
+- **Result**: `Task<ApiResult<PostsCommentsResponse, DeletePostCommentError>> DeletePostCommentAsResult(DeletePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePostCommentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `GetPost(GetPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PostEnvelope`
+- **Result**: `Task<ApiResult<PostEnvelope, GetPostError>> GetPostAsResult(GetPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +118,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
   - required: `Id`
 - **Query params (wire ← C#)**: `granularity` ← `Granularity`, `from` ← `From`, `to` ← `To`
 - **Returns**: `PostsAnalyticsResponse`
+- **Result**: `Task<ApiResult<PostsAnalyticsResponse, GetPostAnalyticsError>> GetPostAnalyticsAsResult(GetPostAnalyticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPostAnalyticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -130,6 +137,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
   - required: `Id`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `CommentListEnvelope`
+- **Result**: `Task<ApiResult<CommentListEnvelope, ListPostCommentsError>> ListPostCommentsAsResult(ListPostCommentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPostCommentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +154,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `ListPosts(ListPostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `platform` ← `Platform`, `status` ← `Status`, `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `PostListEnvelope`
+- **Result**: `Task<ApiResult<PostListEnvelope, ListPostsError>> ListPostsAsResult(ListPostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPostsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -164,6 +173,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `UpdatePost(UpdatePostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `PostEnvelope`
+- **Result**: `Task<ApiResult<PostEnvelope, UpdatePostError>> UpdatePostAsResult(UpdatePostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -180,6 +190,7 @@ Accessor: `client.Posts` · Source: `src/AidellyAi/Api/Posts.cs` · 11 operation
 - **Signature**: `UpdatePostComment(UpdatePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `CommentId`, `IdempotencyKey`, `Body`
 - **Returns**: `CommentEnvelope`
+- **Result**: `Task<ApiResult<CommentEnvelope, UpdatePostCommentError>> UpdatePostCommentAsResult(UpdatePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePostCommentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelopeAidellyPublicPostsApi([NotNullWhen(true)] out ErrorEnvelopeAidellyPublicPostsApi? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

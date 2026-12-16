@@ -12,6 +12,7 @@ Accessor: `client.Links` · Source: `src/AidellyAi/Api/Links.cs` · 3 operations
 - **Signature**: `CreateShortLink(CreateShortLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `GenericResponse`
+- **Result**: `Task<ApiResult<GenericResponse, CreateShortLinkError>> CreateShortLinkAsResult(CreateShortLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateShortLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Links` · Source: `src/AidellyAi/Api/Links.cs` · 3 operations
 - **Signature**: `DeleteShortLink(DeleteShortLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `LinksResponse`
+- **Result**: `Task<ApiResult<LinksResponse, DeleteShortLinkError>> DeleteShortLinkAsResult(DeleteShortLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteShortLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Links` · Source: `src/AidellyAi/Api/Links.cs` · 3 operations
 - **Signature**: `ListShortLinks(ListShortLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `active_only` ← `ActiveOnly`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `GenericListResponse`
+- **Result**: `Task<ApiResult<GenericListResponse, ListShortLinksError>> ListShortLinksAsResult(ListShortLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListShortLinksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -59,6 +59,37 @@ public sealed class Repurpose
             cancellationToken);
 
     /// <summary>
+    /// Create a repurpose job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RepurposeJobEnvelope"/> of <see cref="CreateRepurposeJobError"/> instance.</returns>
+    /// <remarks>
+    /// Synchronously extracts the source content, distills it, generates one
+    /// (medium, shape) output, persists the job, and charges AI credits.
+    /// Returns the completed job.
+    /// </remarks>
+    public Task<ApiResult<RepurposeJobEnvelope, CreateRepurposeJobError>> CreateRepurposeJobAsResult(CreateRepurposeJobOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/repurpose/jobs"),
+            [],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RepurposeJobEnvelope>(),
+            CreateRepurposeJobError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a repurpose job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -86,6 +117,32 @@ public sealed class Repurpose
             cancellationToken);
 
     /// <summary>
+    /// Get a repurpose job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RepurposeJobEnvelope"/> of <see cref="GetRepurposeJobError"/> instance.</returns>
+    /// <remarks>
+    /// Get a single repurpose job by id.
+    /// </remarks>
+    public Task<ApiResult<RepurposeJobEnvelope, GetRepurposeJobError>> GetRepurposeJobAsResult(GetRepurposeJobRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/repurpose/jobs/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RepurposeJobEnvelope>(),
+            GetRepurposeJobError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List repurpose jobs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -100,6 +157,32 @@ public sealed class Repurpose
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/repurpose/jobs"),
+            [],
+            [new Param("limit", request.Limit), new Param("cursor", request.Cursor)],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RepurposeJobListEnvelope>(),
+            ListRepurposeJobsError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List repurpose jobs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RepurposeJobListEnvelope"/> of <see cref="ListRepurposeJobsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the most recent repurpose jobs for the authenticated workspace.
+    /// </remarks>
+    public Task<ApiResult<RepurposeJobListEnvelope, ListRepurposeJobsError>> ListRepurposeJobsAsResult(ListRepurposeJobsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/repurpose/jobs"),
             [],
             [new Param("limit", request.Limit), new Param("cursor", request.Cursor)],

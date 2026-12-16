@@ -72,4 +72,45 @@ public sealed class Campaigns
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Delete a content campaign
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CampaignsResponse"/> of <see cref="DeleteCampaignError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a content campaign grouping.
+    /// <para>
+    /// The campaign is hard-deleted when nothing references it. When scheduled
+    /// or published posts still point at the campaign
+    /// (<c>scheduled_posts.content_campaign_id</c>), the campaign is soft-deleted
+    /// instead so that publish history keeps its grouping — the response's
+    /// <c>soft_deleted</c> flag reports which branch ran. Either way the campaign
+    /// disappears from every read path.
+    /// </para>
+    /// <para>
+    /// Unknown ids, already-deleted ids, and ids belonging to another workspace
+    /// all return 404 — there is no distinct code for "exists but not yours".
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<CampaignsResponse, DeleteCampaignError>> DeleteCampaignAsResult(DeleteCampaignRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/campaigns/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("Idempotency-Key", request.IdempotencyKey),
+                new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<CampaignsResponse>(),
+            DeleteCampaignError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
 }

@@ -58,4 +58,36 @@ public sealed class ViralTrends
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List discovered viral trends for the workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GenericListResponse"/> of <see cref="ListViralTrendsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns viral trends discovered in the workspace's tracked niches,
+    /// ordered by virality score. Default response excludes dismissed items.
+    /// </remarks>
+    public Task<ApiResult<GenericListResponse, ListViralTrendsError>> ListViralTrendsAsResult(ListViralTrendsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/viral-trends"),
+            [],
+            [
+                new Param("status", request.Status),
+                new Param("limit", request.Limit),
+                new Param("offset", request.Offset),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("x-aidelly-workspace-id", request.XAidellyWorkspaceId)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GenericListResponse>(),
+            ListViralTrendsError.Response,
+            AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
+            requestOptions,
+            cancellationToken);
 }

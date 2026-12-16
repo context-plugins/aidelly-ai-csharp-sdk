@@ -12,6 +12,7 @@ Accessor: `client.ScheduledPosts` · Source: `src/AidellyAi/Api/ScheduledPosts.c
 - **Signature**: `CancelScheduledPost(CancelScheduledPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `ScheduledPostsResponseCancelScheduledPost`
+- **Result**: `Task<ApiResult<ScheduledPostsResponseCancelScheduledPost, CancelScheduledPostError>> CancelScheduledPostAsResult(CancelScheduledPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelScheduledPostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.ScheduledPosts` · Source: `src/AidellyAi/Api/ScheduledPosts.c
 - **Signature**: `CreateScheduledPost(CreateScheduledPostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `ScheduledPostsResponse`
+- **Result**: `Task<ApiResult<ScheduledPostsResponse, CreateScheduledPostError>> CreateScheduledPostAsResult(CreateScheduledPostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateScheduledPostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.ScheduledPosts` · Source: `src/AidellyAi/Api/ScheduledPosts.c
 - **Signature**: `GetScheduledPost(GetScheduledPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ScheduledPostsResponse`
+- **Result**: `Task<ApiResult<ScheduledPostsResponse, GetScheduledPostError>> GetScheduledPostAsResult(GetScheduledPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetScheduledPostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.ScheduledPosts` · Source: `src/AidellyAi/Api/ScheduledPosts.c
 - **Signature**: `ListScheduledPosts(ListScheduledPostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `status` ← `Status`, `platform` ← `Platform`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `PostListEnvelope`
+- **Result**: `Task<ApiResult<PostListEnvelope, RawError>> ListScheduledPostsAsResult(ListScheduledPostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -76,6 +80,7 @@ Accessor: `client.ScheduledPosts` · Source: `src/AidellyAi/Api/ScheduledPosts.c
 - **Signature**: `UpdateScheduledPost(UpdateScheduledPostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`, `Body`
 - **Returns**: `ScheduledPostsResponseUpdateScheduledPost`
+- **Result**: `Task<ApiResult<ScheduledPostsResponseUpdateScheduledPost, RawError>> UpdateScheduledPostAsResult(UpdateScheduledPostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

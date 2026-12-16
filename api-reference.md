@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -65,6 +65,33 @@ catch (ApiException<ListAccountsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accounts.ListAccountsAsResult(new ListAccountsRequest
+{
+    XAidellyWorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccountsEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -83,6 +110,8 @@ catch (ApiException<ListAccountsError> ex)
 **OnSuccess**: <code>[AccountsEnvelope](src/AidellyAi/Models/AccountsEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListAccountsError](src/AidellyAi/Errors/ListAccountsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccountsEnvelope, ListAccountsError&gt;&gt; ListAccountsAsResult(ListAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -147,6 +176,33 @@ catch (ApiException<ListConnectionAttemptsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accounts.ListConnectionAttemptsAsResult(new ListConnectionAttemptsRequest
+{
+    XAidellyWorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ConnectionAttemptsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -165,6 +221,8 @@ catch (ApiException<ListConnectionAttemptsError> ex)
 **OnSuccess**: <code>[ConnectionAttemptsResponse](src/AidellyAi/Models/ConnectionAttemptsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListConnectionAttemptsError](src/AidellyAi/Errors/ListConnectionAttemptsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ConnectionAttemptsResponse, ListConnectionAttemptsError&gt;&gt; ListConnectionAttemptsAsResult(ListConnectionAttemptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -219,6 +277,33 @@ catch (ApiException<ListPinterestBoardsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accounts.ListPinterestBoardsAsResult(new ListPinterestBoardsRequest
+{
+    XAidellyWorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccountsPinterestBoardsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -237,6 +322,8 @@ catch (ApiException<ListPinterestBoardsError> ex)
 **OnSuccess**: <code>[AccountsPinterestBoardsResponse](src/AidellyAi/Models/AccountsPinterestBoardsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListPinterestBoardsError](src/AidellyAi/Errors/ListPinterestBoardsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccountsPinterestBoardsResponse, ListPinterestBoardsError&gt;&gt; ListPinterestBoardsAsResult(ListPinterestBoardsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -301,6 +388,30 @@ catch (ApiException<ListActivityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Activity.ListActivityAsResult(new ListActivityRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ActivityListEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -319,6 +430,8 @@ catch (ApiException<ListActivityError> ex)
 **OnSuccess**: <code>[ActivityListEnvelope](src/AidellyAi/Models/ActivityListEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListActivityError](src/AidellyAi/Errors/ListActivityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ActivityListEnvelope, ListActivityError&gt;&gt; ListActivityAsResult(ListActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -373,6 +486,30 @@ catch (ApiException<GetAnalyticsSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analytics.GetAnalyticsSummaryAsResult(new GetAnalyticsSummaryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -391,6 +528,8 @@ catch (ApiException<GetAnalyticsSummaryError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetAnalyticsSummaryError](src/AidellyAi/Errors/GetAnalyticsSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetAnalyticsSummaryError&gt;&gt; GetAnalyticsSummaryAsResult(GetAnalyticsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -447,6 +586,34 @@ catch (ApiException<GetAnalyticsUnifiedError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analytics.GetAnalyticsUnifiedAsResult(new GetAnalyticsUnifiedRequest
+{
+    From = DateTimeOffset.Parse("2024-01-15T00:00:00Z"),
+    To = DateTimeOffset.Parse("2024-01-15T00:00:00Z"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -465,6 +632,8 @@ catch (ApiException<GetAnalyticsUnifiedError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetAnalyticsUnifiedError](src/AidellyAi/Errors/GetAnalyticsUnifiedError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetAnalyticsUnifiedError&gt;&gt; GetAnalyticsUnifiedAsResult(GetAnalyticsUnifiedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -515,6 +684,30 @@ catch (ApiException<ListAnalyticsInsightsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analytics.ListAnalyticsInsightsAsResult(new ListAnalyticsInsightsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -533,6 +726,8 @@ catch (ApiException<ListAnalyticsInsightsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListAnalyticsInsightsError](src/AidellyAi/Errors/ListAnalyticsInsightsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListAnalyticsInsightsError&gt;&gt; ListAnalyticsInsightsAsResult(ListAnalyticsInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -586,6 +781,34 @@ catch (ApiException<RegenerateAnalyticsInsightsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analytics.RegenerateAnalyticsInsightsAsResult(new RegenerateAnalyticsInsightsRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new AnalyticsInsightsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -604,6 +827,8 @@ catch (ApiException<RegenerateAnalyticsInsightsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RegenerateAnalyticsInsightsError](src/AidellyAi/Errors/RegenerateAnalyticsInsightsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, RegenerateAnalyticsInsightsError&gt;&gt; RegenerateAnalyticsInsightsAsResult(RegenerateAnalyticsInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -657,6 +882,34 @@ catch (ApiException<UpdateAnalyticsInsightError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analytics.UpdateAnalyticsInsightAsResult(new UpdateAnalyticsInsightRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new AnalyticsInsightsRequestUpdateAnalyticsInsight(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -675,6 +928,8 @@ catch (ApiException<UpdateAnalyticsInsightError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateAnalyticsInsightError](src/AidellyAi/Errors/UpdateAnalyticsInsightError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, UpdateAnalyticsInsightError&gt;&gt; UpdateAnalyticsInsightAsResult(UpdateAnalyticsInsightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -727,6 +982,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalSettings.GetApprovalSettingsAsResult(new GetApprovalSettingsRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesApprovalSettingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -745,6 +1024,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[WorkspacesApprovalSettingsResponse](src/AidellyAi/Models/WorkspacesApprovalSettingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesApprovalSettingsResponse, RawError&gt;&gt; GetApprovalSettingsAsResult(GetApprovalSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -796,6 +1077,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalSettings.UpdateApprovalSettingsAsResult(new UpdateApprovalSettingsRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new WorkspacesApprovalSettingsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesApprovalSettingsResponseUpdateApprovalSettings
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -814,6 +1121,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[WorkspacesApprovalSettingsResponseUpdateApprovalSettings](src/AidellyAi/Models/WorkspacesApprovalSettingsResponseUpdateApprovalSettings.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesApprovalSettingsResponseUpdateApprovalSettings, RawError&gt;&gt; UpdateApprovalSettingsAsResult(UpdateApprovalSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -871,6 +1180,35 @@ catch (ApiException<ActionApprovalBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Approvals.ActionApprovalBatchAsResult(new ActionApprovalBatchRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new Dictionary<string, JsonElement>(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -889,6 +1227,8 @@ catch (ApiException<ActionApprovalBatchError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ActionApprovalBatchError](src/AidellyAi/Errors/ActionApprovalBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ActionApprovalBatchError&gt;&gt; ActionApprovalBatchAsResult(ActionApprovalBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -941,6 +1281,34 @@ catch (ApiException<ActionApprovalItemsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Approvals.ActionApprovalItemsAsResult(new ActionApprovalItemsRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new Dictionary<string, JsonElement>(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -959,6 +1327,8 @@ catch (ApiException<ActionApprovalItemsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ActionApprovalItemsError](src/AidellyAi/Errors/ActionApprovalItemsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ActionApprovalItemsError&gt;&gt; ActionApprovalItemsAsResult(ActionApprovalItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1010,6 +1380,33 @@ catch (ApiException<GetApprovalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Approvals.GetApprovalAsResult(new GetApprovalRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1028,6 +1425,8 @@ catch (ApiException<GetApprovalError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetApprovalError](src/AidellyAi/Errors/GetApprovalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetApprovalError&gt;&gt; GetApprovalAsResult(GetApprovalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1076,6 +1475,30 @@ catch (ApiException<ListApprovalsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Approvals.ListApprovalsAsResult(new ListApprovalsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1094,6 +1517,8 @@ catch (ApiException<ListApprovalsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListApprovalsError](src/AidellyAi/Errors/ListApprovalsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListApprovalsError&gt;&gt; ListApprovalsAsResult(ListApprovalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1150,6 +1575,34 @@ catch (ApiException<CreateContentAutomationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Automations.CreateContentAutomationAsResult(new CreateContentAutomationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new Dictionary<string, JsonElement>(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1168,6 +1621,8 @@ catch (ApiException<CreateContentAutomationError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateContentAutomationError](src/AidellyAi/Errors/CreateContentAutomationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, CreateContentAutomationError&gt;&gt; CreateContentAutomationAsResult(CreateContentAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1220,6 +1675,34 @@ catch (ApiException<DeleteContentAutomationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Automations.DeleteContentAutomationAsResult(new DeleteContentAutomationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1238,6 +1721,8 @@ catch (ApiException<DeleteContentAutomationError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteContentAutomationError](src/AidellyAi/Errors/DeleteContentAutomationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, DeleteContentAutomationError&gt;&gt; DeleteContentAutomationAsResult(DeleteContentAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1289,6 +1774,33 @@ catch (ApiException<GetContentAutomationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Automations.GetContentAutomationAsResult(new GetContentAutomationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1307,6 +1819,8 @@ catch (ApiException<GetContentAutomationError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetContentAutomationError](src/AidellyAi/Errors/GetContentAutomationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetContentAutomationError&gt;&gt; GetContentAutomationAsResult(GetContentAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1355,6 +1869,30 @@ catch (ApiException<ListContentAutomationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Automations.ListContentAutomationsAsResult(new ListContentAutomationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1373,6 +1911,8 @@ catch (ApiException<ListContentAutomationsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListContentAutomationsError](src/AidellyAi/Errors/ListContentAutomationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListContentAutomationsError&gt;&gt; ListContentAutomationsAsResult(ListContentAutomationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1426,6 +1966,35 @@ catch (ApiException<TriggerContentAutomationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Automations.TriggerContentAutomationAsResult(new TriggerContentAutomationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new Dictionary<string, JsonElement>(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1444,6 +2013,8 @@ catch (ApiException<TriggerContentAutomationError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[TriggerContentAutomationError](src/AidellyAi/Errors/TriggerContentAutomationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, TriggerContentAutomationError&gt;&gt; TriggerContentAutomationAsResult(TriggerContentAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1497,6 +2068,35 @@ catch (ApiException<UpdateContentAutomationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Automations.UpdateContentAutomationAsResult(new UpdateContentAutomationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new Dictionary<string, JsonElement>(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1515,6 +2115,8 @@ catch (ApiException<UpdateContentAutomationError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateContentAutomationError](src/AidellyAi/Errors/UpdateContentAutomationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, UpdateContentAutomationError&gt;&gt; UpdateContentAutomationAsResult(UpdateContentAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1568,6 +2170,30 @@ catch (ApiException<GetBioPageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bio.GetBioPageAsResult(new GetBioPageRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1586,6 +2212,8 @@ catch (ApiException<GetBioPageError> ex)
 **OnSuccess**: <code>[GenericResponse](src/AidellyAi/Models/GenericResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetBioPageError](src/AidellyAi/Errors/GetBioPageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponse, GetBioPageError&gt;&gt; GetBioPageAsResult(GetBioPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1642,6 +2270,34 @@ catch (ApiException<AddBrainDocumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.AddBrainDocumentAsResult(new AddBrainDocumentRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new BrainDocumentsRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1660,6 +2316,8 @@ catch (ApiException<AddBrainDocumentError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[AddBrainDocumentError](src/AidellyAi/Errors/AddBrainDocumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, AddBrainDocumentError&gt;&gt; AddBrainDocumentAsResult(AddBrainDocumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1717,6 +2375,39 @@ catch (ApiException<AddBrainEntryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.AddBrainEntryAsResult(new AddBrainEntryRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new BrainEntriesRequest
+    {
+        Type = TypeEnum.Voice,
+        Title = "some example string",
+        Content = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1735,6 +2426,8 @@ catch (ApiException<AddBrainEntryError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[AddBrainEntryError](src/AidellyAi/Errors/AddBrainEntryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, AddBrainEntryError&gt;&gt; AddBrainEntryAsResult(AddBrainEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1788,6 +2481,35 @@ catch (ApiException<ArchiveBrainEntryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.ArchiveBrainEntryAsResult(new ArchiveBrainEntryRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new BrainEntriesArchiveRequest { Archived = true },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1806,6 +2528,8 @@ catch (ApiException<ArchiveBrainEntryError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ArchiveBrainEntryError](src/AidellyAi/Errors/ArchiveBrainEntryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ArchiveBrainEntryError&gt;&gt; ArchiveBrainEntryAsResult(ArchiveBrainEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1858,6 +2582,34 @@ catch (ApiException<CompleteBrainDocumentUploadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.CompleteBrainDocumentUploadAsResult(new CompleteBrainDocumentUploadRequest
+{
+    UploadId = "some example string",
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1876,6 +2628,8 @@ catch (ApiException<CompleteBrainDocumentUploadError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CompleteBrainDocumentUploadError](src/AidellyAi/Errors/CompleteBrainDocumentUploadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, CompleteBrainDocumentUploadError&gt;&gt; CompleteBrainDocumentUploadAsResult(CompleteBrainDocumentUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1933,6 +2687,39 @@ catch (ApiException<CreateBrainDocumentUploadUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.CreateBrainDocumentUploadUrlAsResult(new CreateBrainDocumentUploadUrlRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new BrainDocumentsUploadUrlRequest
+    {
+        FileName = "some example string",
+        ContentType = ContentType.ApplicationPdf,
+        FileSize = 1,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1951,6 +2738,8 @@ catch (ApiException<CreateBrainDocumentUploadUrlError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateBrainDocumentUploadUrlError](src/AidellyAi/Errors/CreateBrainDocumentUploadUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, CreateBrainDocumentUploadUrlError&gt;&gt; CreateBrainDocumentUploadUrlAsResult(CreateBrainDocumentUploadUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2003,6 +2792,34 @@ catch (ApiException<DeleteBrainDocumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.DeleteBrainDocumentAsResult(new DeleteBrainDocumentRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2021,6 +2838,8 @@ catch (ApiException<DeleteBrainDocumentError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteBrainDocumentError](src/AidellyAi/Errors/DeleteBrainDocumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, DeleteBrainDocumentError&gt;&gt; DeleteBrainDocumentAsResult(DeleteBrainDocumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2069,6 +2888,30 @@ catch (ApiException<GetBrainContextError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.GetBrainContextAsResult(new GetBrainContextRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2087,6 +2930,8 @@ catch (ApiException<GetBrainContextError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetBrainContextError](src/AidellyAi/Errors/GetBrainContextError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetBrainContextError&gt;&gt; GetBrainContextAsResult(GetBrainContextRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2138,6 +2983,33 @@ catch (ApiException<GetBrainDocumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.GetBrainDocumentAsResult(new GetBrainDocumentRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2156,6 +3028,8 @@ catch (ApiException<GetBrainDocumentError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetBrainDocumentError](src/AidellyAi/Errors/GetBrainDocumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetBrainDocumentError&gt;&gt; GetBrainDocumentAsResult(GetBrainDocumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2207,6 +3081,33 @@ catch (ApiException<GetBrainEntryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.GetBrainEntryAsResult(new GetBrainEntryRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2225,6 +3126,8 @@ catch (ApiException<GetBrainEntryError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetBrainEntryError](src/AidellyAi/Errors/GetBrainEntryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetBrainEntryError&gt;&gt; GetBrainEntryAsResult(GetBrainEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2273,6 +3176,30 @@ catch (ApiException<GetBrandProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.GetBrandProfileAsResult(new GetBrandProfileRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BrandProfileResponseWithSuccess
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2291,6 +3218,8 @@ catch (ApiException<GetBrandProfileError> ex)
 **OnSuccess**: <code>[BrandProfileResponseWithSuccess](src/AidellyAi/Models/BrandProfileResponseWithSuccess.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetBrandProfileError](src/AidellyAi/Errors/GetBrandProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BrandProfileResponseWithSuccess, GetBrandProfileError&gt;&gt; GetBrandProfileAsResult(GetBrandProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2339,6 +3268,30 @@ catch (ApiException<GetBrandSettingsContextError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.GetBrandSettingsContextAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -2347,6 +3300,8 @@ catch (ApiException<GetBrandSettingsContextError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetBrandSettingsContextError](src/AidellyAi/Errors/GetBrandSettingsContextError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetBrandSettingsContextError&gt;&gt; GetBrandSettingsContextAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2395,6 +3350,30 @@ catch (ApiException<ListBrainDocumentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.ListBrainDocumentsAsResult(new ListBrainDocumentsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2413,6 +3392,8 @@ catch (ApiException<ListBrainDocumentsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListBrainDocumentsError](src/AidellyAi/Errors/ListBrainDocumentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListBrainDocumentsError&gt;&gt; ListBrainDocumentsAsResult(ListBrainDocumentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2461,6 +3442,30 @@ catch (ApiException<ListBrainEntriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.ListBrainEntriesAsResult(new ListBrainEntriesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2479,6 +3484,8 @@ catch (ApiException<ListBrainEntriesError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListBrainEntriesError](src/AidellyAi/Errors/ListBrainEntriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListBrainEntriesError&gt;&gt; ListBrainEntriesAsResult(ListBrainEntriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2527,6 +3534,30 @@ catch (ApiException<SearchBrainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.SearchBrainAsResult(new SearchBrainRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2545,6 +3576,8 @@ catch (ApiException<SearchBrainError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[SearchBrainError](src/AidellyAi/Errors/SearchBrainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, SearchBrainError&gt;&gt; SearchBrainAsResult(SearchBrainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2598,6 +3631,35 @@ catch (ApiException<UpdateBrainEntryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.UpdateBrainEntryAsResult(new UpdateBrainEntryRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new BrainEntriesRequestUpdateBrainEntry(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2616,6 +3678,8 @@ catch (ApiException<UpdateBrainEntryError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateBrainEntryError](src/AidellyAi/Errors/UpdateBrainEntryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, UpdateBrainEntryError&gt;&gt; UpdateBrainEntryAsResult(UpdateBrainEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2668,6 +3732,34 @@ catch (ApiException<UpdateBrandProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Brand.UpdateBrandProfileAsResult(new UpdateBrandProfileRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new BrandProfileRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BrandProfileResponseWithSuccess
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2686,6 +3778,8 @@ catch (ApiException<UpdateBrandProfileError> ex)
 **OnSuccess**: <code>[BrandProfileResponseWithSuccess](src/AidellyAi/Models/BrandProfileResponseWithSuccess.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateBrandProfileError](src/AidellyAi/Errors/UpdateBrandProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BrandProfileResponseWithSuccess, UpdateBrandProfileError&gt;&gt; UpdateBrandProfileAsResult(UpdateBrandProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2739,6 +3833,28 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.BrandInterview.GenerateBrandInterviewQuestionsAsResult(
+    new GenerateBrandInterviewQuestionsRequest { IdempotencyKey = "order-123:create-post:v1" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IdeasInterviewQuestionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2757,6 +3873,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[IdeasInterviewQuestionsResponse](src/AidellyAi/Models/IdeasInterviewQuestionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IdeasInterviewQuestionsResponse, RawError&gt;&gt; GenerateBrandInterviewQuestionsAsResult(GenerateBrandInterviewQuestionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2813,6 +3931,34 @@ catch (ApiException<CreateBulkFillJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Calendar.CreateBulkFillJobAsResult(new CreateBulkFillJobRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new CalendarBulkFillRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2831,6 +3977,8 @@ catch (ApiException<CreateBulkFillJobError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateBulkFillJobError](src/AidellyAi/Errors/CreateBulkFillJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, CreateBulkFillJobError&gt;&gt; CreateBulkFillJobAsResult(CreateBulkFillJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2883,6 +4031,34 @@ catch (ApiException<DeleteCalendarEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Calendar.DeleteCalendarEventAsResult(new DeleteCalendarEventRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2901,6 +4077,8 @@ catch (ApiException<DeleteCalendarEventError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteCalendarEventError](src/AidellyAi/Errors/DeleteCalendarEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, DeleteCalendarEventError&gt;&gt; DeleteCalendarEventAsResult(DeleteCalendarEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2958,6 +4136,34 @@ catch (ApiException<DeleteCalendarShareLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Calendar.DeleteCalendarShareLinkAsResult(new DeleteCalendarShareLinkRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CalendarShareLinksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2976,6 +4182,8 @@ catch (ApiException<DeleteCalendarShareLinkError> ex)
 **OnSuccess**: <code>[CalendarShareLinksResponse](src/AidellyAi/Models/CalendarShareLinksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteCalendarShareLinkError](src/AidellyAi/Errors/DeleteCalendarShareLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CalendarShareLinksResponse, DeleteCalendarShareLinkError&gt;&gt; DeleteCalendarShareLinkAsResult(DeleteCalendarShareLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3027,6 +4235,33 @@ catch (ApiException<GetBulkFillJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Calendar.GetBulkFillJobAsResult(new GetBulkFillJobRequest
+{
+    JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3045,6 +4280,8 @@ catch (ApiException<GetBulkFillJobError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetBulkFillJobError](src/AidellyAi/Errors/GetBulkFillJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetBulkFillJobError&gt;&gt; GetBulkFillJobAsResult(GetBulkFillJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3093,6 +4330,30 @@ catch (ApiException<ListCalendarEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Calendar.ListCalendarEventsAsResult(new ListCalendarEventsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3111,6 +4372,8 @@ catch (ApiException<ListCalendarEventsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListCalendarEventsError](src/AidellyAi/Errors/ListCalendarEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListCalendarEventsError&gt;&gt; ListCalendarEventsAsResult(ListCalendarEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3164,6 +4427,35 @@ catch (ApiException<UpdateCalendarEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Calendar.UpdateCalendarEventAsResult(new UpdateCalendarEventRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new Dictionary<string, JsonElement>(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3182,6 +4474,8 @@ catch (ApiException<UpdateCalendarEventError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateCalendarEventError](src/AidellyAi/Errors/UpdateCalendarEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, UpdateCalendarEventError&gt;&gt; UpdateCalendarEventAsResult(UpdateCalendarEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3248,6 +4542,34 @@ catch (ApiException<DeleteCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.DeleteCampaignAsResult(new DeleteCampaignRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CampaignsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3266,6 +4588,8 @@ catch (ApiException<DeleteCampaignError> ex)
 **OnSuccess**: <code>[CampaignsResponse](src/AidellyAi/Models/CampaignsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaignError](src/AidellyAi/Errors/DeleteCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CampaignsResponse, DeleteCampaignError&gt;&gt; DeleteCampaignAsResult(DeleteCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3324,6 +4648,34 @@ catch (ApiException<CreateClientReviewLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientReviewLinks.CreateClientReviewLinkAsResult(new CreateClientReviewLinkRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new ClientReviewLinksRequest { Label = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClientReviewLinksResponseCreateClientReviewLink
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3342,6 +4694,8 @@ catch (ApiException<CreateClientReviewLinkError> ex)
 **OnSuccess**: <code>[ClientReviewLinksResponseCreateClientReviewLink](src/AidellyAi/Models/ClientReviewLinksResponseCreateClientReviewLink.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateClientReviewLinkError](src/AidellyAi/Errors/CreateClientReviewLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClientReviewLinksResponseCreateClientReviewLink, CreateClientReviewLinkError&gt;&gt; CreateClientReviewLinkAsResult(CreateClientReviewLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3391,6 +4745,30 @@ catch (ApiException<ListClientReviewLinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientReviewLinks.ListClientReviewLinksAsResult(new ListClientReviewLinksRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClientReviewLinksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3409,6 +4787,8 @@ catch (ApiException<ListClientReviewLinksError> ex)
 **OnSuccess**: <code>[ClientReviewLinksResponse](src/AidellyAi/Models/ClientReviewLinksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListClientReviewLinksError](src/AidellyAi/Errors/ListClientReviewLinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClientReviewLinksResponse, ListClientReviewLinksError&gt;&gt; ListClientReviewLinksAsResult(ListClientReviewLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3462,6 +4842,34 @@ catch (ApiException<RevokeClientReviewLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClientReviewLinks.RevokeClientReviewLinkAsResult(new RevokeClientReviewLinkRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClientReviewLinksResponseRevokeClientReviewLink
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3480,6 +4888,8 @@ catch (ApiException<RevokeClientReviewLinkError> ex)
 **OnSuccess**: <code>[ClientReviewLinksResponseRevokeClientReviewLink](src/AidellyAi/Models/ClientReviewLinksResponseRevokeClientReviewLink.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RevokeClientReviewLinkError](src/AidellyAi/Errors/RevokeClientReviewLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClientReviewLinksResponseRevokeClientReviewLink, RevokeClientReviewLinkError&gt;&gt; RevokeClientReviewLinkAsResult(RevokeClientReviewLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3538,6 +4948,34 @@ catch (ApiException<AddCompetitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Competitors.AddCompetitorAsResult(new AddCompetitorRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new CompetitorsRequest { Domain = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3556,6 +4994,8 @@ catch (ApiException<AddCompetitorError> ex)
 **OnSuccess**: <code>[GenericResponse](src/AidellyAi/Models/GenericResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[AddCompetitorError](src/AidellyAi/Errors/AddCompetitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponse, AddCompetitorError&gt;&gt; AddCompetitorAsResult(AddCompetitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3604,6 +5044,30 @@ catch (ApiException<ListCompetitorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Competitors.ListCompetitorsAsResult(new ListCompetitorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3622,6 +5086,8 @@ catch (ApiException<ListCompetitorsError> ex)
 **OnSuccess**: <code>[GenericListResponse](src/AidellyAi/Models/GenericListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListCompetitorsError](src/AidellyAi/Errors/ListCompetitorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericListResponse, ListCompetitorsError&gt;&gt; ListCompetitorsAsResult(ListCompetitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3678,6 +5144,33 @@ catch (ApiException<CreateConnectLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectLinks.CreateConnectLinkAsResult(new CreateConnectLinkRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3696,6 +5189,8 @@ catch (ApiException<CreateConnectLinkError> ex)
 **OnSuccess**: <code>[GenericResponse](src/AidellyAi/Models/GenericResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateConnectLinkError](src/AidellyAi/Errors/CreateConnectLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponse, CreateConnectLinkError&gt;&gt; CreateConnectLinkAsResult(CreateConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3748,6 +5243,33 @@ catch (ApiException<ListConnectLinkConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectLinks.ListConnectLinkConnectionsAsResult(new ListConnectLinkConnectionsRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3766,6 +5288,8 @@ catch (ApiException<ListConnectLinkConnectionsError> ex)
 **OnSuccess**: <code>[GenericListResponse](src/AidellyAi/Models/GenericListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListConnectLinkConnectionsError](src/AidellyAi/Errors/ListConnectLinkConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericListResponse, ListConnectLinkConnectionsError&gt;&gt; ListConnectLinkConnectionsAsResult(ListConnectLinkConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3815,6 +5339,30 @@ catch (ApiException<ListConnectLinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectLinks.ListConnectLinksAsResult(new ListConnectLinksRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3833,6 +5381,8 @@ catch (ApiException<ListConnectLinksError> ex)
 **OnSuccess**: <code>[GenericListResponse](src/AidellyAi/Models/GenericListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListConnectLinksError](src/AidellyAi/Errors/ListConnectLinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericListResponse, ListConnectLinksError&gt;&gt; ListConnectLinksAsResult(ListConnectLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3886,6 +5436,34 @@ catch (ApiException<RevokeConnectLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectLinks.RevokeConnectLinkAsResult(new RevokeConnectLinkRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3904,6 +5482,8 @@ catch (ApiException<RevokeConnectLinkError> ex)
 **OnSuccess**: <code>[GenericResponse](src/AidellyAi/Models/GenericResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RevokeConnectLinkError](src/AidellyAi/Errors/RevokeConnectLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponse, RevokeConnectLinkError&gt;&gt; RevokeConnectLinkAsResult(RevokeConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3957,6 +5537,35 @@ catch (ApiException<UpdateConnectLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectLinks.UpdateConnectLinkAsResult(new UpdateConnectLinkRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new ConnectLinksRequestUpdateConnectLink(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3975,6 +5584,8 @@ catch (ApiException<UpdateConnectLinkError> ex)
 **OnSuccess**: <code>[GenericResponse](src/AidellyAi/Models/GenericResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectLinkError](src/AidellyAi/Errors/UpdateConnectLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponse, UpdateConnectLinkError&gt;&gt; UpdateConnectLinkAsResult(UpdateConnectLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4027,6 +5638,30 @@ catch (ApiException<ListSocialConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Connections.ListSocialConnectionsAsResult(new ListSocialConnectionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SocialConnectionsEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4045,6 +5680,8 @@ catch (ApiException<ListSocialConnectionsError> ex)
 **OnSuccess**: <code>[SocialConnectionsEnvelope](src/AidellyAi/Models/SocialConnectionsEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListSocialConnectionsError](src/AidellyAi/Errors/ListSocialConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SocialConnectionsEnvelope, ListSocialConnectionsError&gt;&gt; ListSocialConnectionsAsResult(ListSocialConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4103,6 +5740,34 @@ catch (ApiException<AddCreatorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Creators.AddCreatorAsResult(new AddCreatorRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new CreatorsRequest { Handle = "some example string", Platform = PlatformAidellyPublicCreatorsApi.X },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4121,6 +5786,8 @@ catch (ApiException<AddCreatorError> ex)
 **OnSuccess**: <code>[GenericResponse](src/AidellyAi/Models/GenericResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[AddCreatorError](src/AidellyAi/Errors/AddCreatorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponse, AddCreatorError&gt;&gt; AddCreatorAsResult(AddCreatorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4169,6 +5836,30 @@ catch (ApiException<ListCreatorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Creators.ListCreatorsAsResult(new ListCreatorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4187,6 +5878,8 @@ catch (ApiException<ListCreatorsError> ex)
 **OnSuccess**: <code>[GenericListResponse](src/AidellyAi/Models/GenericListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListCreatorsError](src/AidellyAi/Errors/ListCreatorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericListResponse, ListCreatorsError&gt;&gt; ListCreatorsAsResult(ListCreatorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4255,6 +5948,44 @@ catch (ApiException<CreateDestinationPresetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationPresets.CreateDestinationPresetAsResult(new CreateDestinationPresetRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new DestinationPresetsRequest
+    {
+        Name = "some example string",
+        Channels = [
+            new ChannelDestinationPresetsRequest
+            {
+                Platform = "some example string",
+                AccountId = "some example string",
+            },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DestinationPresetsResponseCreateDestinationPreset
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4273,6 +6004,8 @@ catch (ApiException<CreateDestinationPresetError> ex)
 **OnSuccess**: <code>[DestinationPresetsResponseCreateDestinationPreset](src/AidellyAi/Models/DestinationPresetsResponseCreateDestinationPreset.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateDestinationPresetError](src/AidellyAi/Errors/CreateDestinationPresetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DestinationPresetsResponseCreateDestinationPreset, CreateDestinationPresetError&gt;&gt; CreateDestinationPresetAsResult(CreateDestinationPresetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4323,6 +6056,30 @@ catch (ApiException<ListDestinationPresetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationPresets.ListDestinationPresetsAsResult(new ListDestinationPresetsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DestinationPresetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4341,6 +6098,8 @@ catch (ApiException<ListDestinationPresetsError> ex)
 **OnSuccess**: <code>[DestinationPresetsResponse](src/AidellyAi/Models/DestinationPresetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListDestinationPresetsError](src/AidellyAi/Errors/ListDestinationPresetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DestinationPresetsResponse, ListDestinationPresetsError&gt;&gt; ListDestinationPresetsAsResult(ListDestinationPresetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4395,6 +6154,35 @@ catch (ApiException<PreviewDestinationPresetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationPresets.PreviewDestinationPresetAsResult(new PreviewDestinationPresetRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new DestinationPresetsPreviewRequest { Source = new Source { Platform = "some example string" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DestinationPresetsPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4413,6 +6201,8 @@ catch (ApiException<PreviewDestinationPresetError> ex)
 **OnSuccess**: <code>[DestinationPresetsPreviewResponse](src/AidellyAi/Models/DestinationPresetsPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[PreviewDestinationPresetError](src/AidellyAi/Errors/PreviewDestinationPresetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DestinationPresetsPreviewResponse, PreviewDestinationPresetError&gt;&gt; PreviewDestinationPresetAsResult(PreviewDestinationPresetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4474,6 +6264,34 @@ catch (ApiException<CreateDraftError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drafts.CreateDraftAsResult(new CreateDraftRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new DraftsRequest { Text = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DraftEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4492,6 +6310,8 @@ catch (ApiException<CreateDraftError> ex)
 **OnSuccess**: <code>[DraftEnvelope](src/AidellyAi/Models/DraftEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateDraftError](src/AidellyAi/Errors/CreateDraftError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DraftEnvelope, CreateDraftError&gt;&gt; CreateDraftAsResult(CreateDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4545,6 +6365,34 @@ catch (ApiException<DeleteDraftError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drafts.DeleteDraftAsResult(new DeleteDraftRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericDeleteResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4563,6 +6411,8 @@ catch (ApiException<DeleteDraftError> ex)
 **OnSuccess**: <code>[GenericDeleteResponse](src/AidellyAi/Models/GenericDeleteResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteDraftError](src/AidellyAi/Errors/DeleteDraftError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericDeleteResponse, DeleteDraftError&gt;&gt; DeleteDraftAsResult(DeleteDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4615,6 +6465,33 @@ catch (ApiException<GetDraftError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drafts.GetDraftAsResult(new GetDraftRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DraftEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4633,6 +6510,8 @@ catch (ApiException<GetDraftError> ex)
 **OnSuccess**: <code>[DraftEnvelope](src/AidellyAi/Models/DraftEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetDraftError](src/AidellyAi/Errors/GetDraftError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DraftEnvelope, GetDraftError&gt;&gt; GetDraftAsResult(GetDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4691,6 +6570,30 @@ catch (ApiException<ListDraftsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drafts.ListDraftsAsResult(new ListDraftsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DraftListEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4709,6 +6612,8 @@ catch (ApiException<ListDraftsError> ex)
 **OnSuccess**: <code>[DraftListEnvelope](src/AidellyAi/Models/DraftListEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListDraftsError](src/AidellyAi/Errors/ListDraftsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DraftListEnvelope, ListDraftsError&gt;&gt; ListDraftsAsResult(ListDraftsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4765,6 +6670,35 @@ catch (ApiException<UpdateDraftError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drafts.UpdateDraftAsResult(new UpdateDraftRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new DraftsRequestUpdateDraft(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DraftEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4783,6 +6717,8 @@ catch (ApiException<UpdateDraftError> ex)
 **OnSuccess**: <code>[DraftEnvelope](src/AidellyAi/Models/DraftEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateDraftError](src/AidellyAi/Errors/UpdateDraftError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DraftEnvelope, UpdateDraftError&gt;&gt; UpdateDraftAsResult(UpdateDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4849,6 +6785,39 @@ catch (ApiException<ConnectEcommerceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ecommerce.ConnectEcommerceStoreAsResult(new ConnectEcommerceStoreOperationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new ConnectEcommerceStoreRequest
+    {
+        Provider = EcommerceProvider.Shopify,
+        ShopDomain = "some example string",
+        Credentials = new Credentials { ClientId = "some example string", ClientSecret = "some example password" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EcommerceStoresResponseWithDataAsEcommerceStore
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4867,6 +6836,8 @@ catch (ApiException<ConnectEcommerceStoreError> ex)
 **OnSuccess**: <code>[EcommerceStoresResponseWithDataAsEcommerceStore](src/AidellyAi/Models/EcommerceStoresResponseWithDataAsEcommerceStore.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ConnectEcommerceStoreError](src/AidellyAi/Errors/ConnectEcommerceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EcommerceStoresResponseWithDataAsEcommerceStore, ConnectEcommerceStoreError&gt;&gt; ConnectEcommerceStoreAsResult(ConnectEcommerceStoreOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4921,6 +6892,34 @@ catch (ApiException<DisconnectEcommerceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ecommerce.DisconnectEcommerceStoreAsResult(new DisconnectEcommerceStoreRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EcommerceStoresResponseDisconnectEcommerceStore
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4939,6 +6938,8 @@ catch (ApiException<DisconnectEcommerceStoreError> ex)
 **OnSuccess**: <code>[EcommerceStoresResponseDisconnectEcommerceStore](src/AidellyAi/Models/EcommerceStoresResponseDisconnectEcommerceStore.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DisconnectEcommerceStoreError](src/AidellyAi/Errors/DisconnectEcommerceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EcommerceStoresResponseDisconnectEcommerceStore, DisconnectEcommerceStoreError&gt;&gt; DisconnectEcommerceStoreAsResult(DisconnectEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4990,6 +6991,33 @@ catch (ApiException<GetEcommerceStoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ecommerce.GetEcommerceStoreAsResult(new GetEcommerceStoreRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EcommerceStoresResponseWithDataAsEcommerceStore
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5008,6 +7036,8 @@ catch (ApiException<GetEcommerceStoreError> ex)
 **OnSuccess**: <code>[EcommerceStoresResponseWithDataAsEcommerceStore](src/AidellyAi/Models/EcommerceStoresResponseWithDataAsEcommerceStore.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetEcommerceStoreError](src/AidellyAi/Errors/GetEcommerceStoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EcommerceStoresResponseWithDataAsEcommerceStore, GetEcommerceStoreError&gt;&gt; GetEcommerceStoreAsResult(GetEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5054,6 +7084,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ecommerce.ListEcommerceProductsAsResult(new ListEcommerceProductsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EcommerceProductsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5072,6 +7123,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[EcommerceProductsResponse](src/AidellyAi/Models/EcommerceProductsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EcommerceProductsResponse, RawError&gt;&gt; ListEcommerceProductsAsResult(ListEcommerceProductsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5122,6 +7175,30 @@ catch (ApiException<ListEcommerceStoresError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ecommerce.ListEcommerceStoresAsResult(new ListEcommerceStoresRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EcommerceStoresResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5140,6 +7217,8 @@ catch (ApiException<ListEcommerceStoresError> ex)
 **OnSuccess**: <code>[EcommerceStoresResponse](src/AidellyAi/Models/EcommerceStoresResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListEcommerceStoresError](src/AidellyAi/Errors/ListEcommerceStoresError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EcommerceStoresResponse, ListEcommerceStoresError&gt;&gt; ListEcommerceStoresAsResult(ListEcommerceStoresRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5191,6 +7270,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ecommerce.SyncEcommerceStoreAsResult(new SyncEcommerceStoreRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EcommerceStoresSyncResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5209,6 +7313,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[EcommerceStoresSyncResponse](src/AidellyAi/Models/EcommerceStoresSyncResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EcommerceStoresSyncResponse, RawError&gt;&gt; SyncEcommerceStoreAsResult(SyncEcommerceStoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5267,6 +7373,33 @@ catch (ApiException<CreateIdeaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ideas.CreateIdeaAsResult(new CreateIdeaOperationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IdeaEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5285,6 +7418,8 @@ catch (ApiException<CreateIdeaError> ex)
 **OnSuccess**: <code>[IdeaEnvelope](src/AidellyAi/Models/IdeaEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateIdeaError](src/AidellyAi/Errors/CreateIdeaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IdeaEnvelope, CreateIdeaError&gt;&gt; CreateIdeaAsResult(CreateIdeaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5336,6 +7471,30 @@ catch (ApiException<ListIdeasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ideas.ListIdeasAsResult(new ListIdeasRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IdeaListEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5354,6 +7513,8 @@ catch (ApiException<ListIdeasError> ex)
 **OnSuccess**: <code>[IdeaListEnvelope](src/AidellyAi/Models/IdeaListEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListIdeasError](src/AidellyAi/Errors/ListIdeasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IdeaListEnvelope, ListIdeasError&gt;&gt; ListIdeasAsResult(ListIdeasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5407,6 +7568,30 @@ catch (ApiException<ListImageEditorOutputsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ImageEditor.ListImageEditorOutputsAsResult(new ListImageEditorOutputsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5425,6 +7610,8 @@ catch (ApiException<ListImageEditorOutputsError> ex)
 **OnSuccess**: <code>[GenericListResponse](src/AidellyAi/Models/GenericListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListImageEditorOutputsError](src/AidellyAi/Errors/ListImageEditorOutputsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericListResponse, ListImageEditorOutputsError&gt;&gt; ListImageEditorOutputsAsResult(ListImageEditorOutputsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5485,6 +7672,34 @@ catch (ApiException<CreateInboxAutomationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.CreateInboxAutomationAsResult(new CreateInboxAutomationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new InboxAutomationsRequest { PlatformAccountId = "some example string", Message = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5503,6 +7718,8 @@ catch (ApiException<CreateInboxAutomationError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateInboxAutomationError](src/AidellyAi/Errors/CreateInboxAutomationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, CreateInboxAutomationError&gt;&gt; CreateInboxAutomationAsResult(CreateInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5555,6 +7772,34 @@ catch (ApiException<DeleteInboxAutomationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.DeleteInboxAutomationAsResult(new DeleteInboxAutomationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5573,6 +7818,8 @@ catch (ApiException<DeleteInboxAutomationError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteInboxAutomationError](src/AidellyAi/Errors/DeleteInboxAutomationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, DeleteInboxAutomationError&gt;&gt; DeleteInboxAutomationAsResult(DeleteInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5625,6 +7872,34 @@ catch (ApiException<DraftInboxReplyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.DraftInboxReplyAsResult(new DraftInboxReplyRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5643,6 +7918,8 @@ catch (ApiException<DraftInboxReplyError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DraftInboxReplyError](src/AidellyAi/Errors/DraftInboxReplyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, DraftInboxReplyError&gt;&gt; DraftInboxReplyAsResult(DraftInboxReplyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5694,6 +7971,33 @@ catch (ApiException<GetInboxLeadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.GetInboxLeadAsResult(new GetInboxLeadRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5712,6 +8016,8 @@ catch (ApiException<GetInboxLeadError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetInboxLeadError](src/AidellyAi/Errors/GetInboxLeadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetInboxLeadError&gt;&gt; GetInboxLeadAsResult(GetInboxLeadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5760,6 +8066,30 @@ catch (ApiException<ListInboxAutomationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.ListInboxAutomationsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -5768,6 +8098,8 @@ catch (ApiException<ListInboxAutomationsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListInboxAutomationsError](src/AidellyAi/Errors/ListInboxAutomationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListInboxAutomationsError&gt;&gt; ListInboxAutomationsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5816,6 +8148,30 @@ catch (ApiException<ListInboxItemsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.ListInboxItemsAsResult(new ListInboxItemsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5834,6 +8190,8 @@ catch (ApiException<ListInboxItemsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListInboxItemsError](src/AidellyAi/Errors/ListInboxItemsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListInboxItemsError&gt;&gt; ListInboxItemsAsResult(ListInboxItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5882,6 +8240,30 @@ catch (ApiException<ListInboxLeadsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.ListInboxLeadsAsResult(new ListInboxLeadsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5900,6 +8282,8 @@ catch (ApiException<ListInboxLeadsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListInboxLeadsError](src/AidellyAi/Errors/ListInboxLeadsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListInboxLeadsError&gt;&gt; ListInboxLeadsAsResult(ListInboxLeadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5952,6 +8336,34 @@ catch (ApiException<RespondInboxItemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.RespondInboxItemAsResult(new RespondInboxItemRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5970,6 +8382,8 @@ catch (ApiException<RespondInboxItemError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RespondInboxItemError](src/AidellyAi/Errors/RespondInboxItemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, RespondInboxItemError&gt;&gt; RespondInboxItemAsResult(RespondInboxItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6023,6 +8437,35 @@ catch (ApiException<UpdateInboxAutomationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Inbox.UpdateInboxAutomationAsResult(new UpdateInboxAutomationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new InboxAutomationsRequestUpdateInboxAutomation(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6041,6 +8484,8 @@ catch (ApiException<UpdateInboxAutomationError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateInboxAutomationError](src/AidellyAi/Errors/UpdateInboxAutomationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, UpdateInboxAutomationError&gt;&gt; UpdateInboxAutomationAsResult(UpdateInboxAutomationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6099,6 +8544,34 @@ catch (ApiException<CreateShortLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Links.CreateShortLinkAsResult(new CreateShortLinkRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new LinksRequest { TargetUrl = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6117,6 +8590,8 @@ catch (ApiException<CreateShortLinkError> ex)
 **OnSuccess**: <code>[GenericResponse](src/AidellyAi/Models/GenericResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateShortLinkError](src/AidellyAi/Errors/CreateShortLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericResponse, CreateShortLinkError&gt;&gt; CreateShortLinkAsResult(CreateShortLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6174,6 +8649,34 @@ catch (ApiException<DeleteShortLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Links.DeleteShortLinkAsResult(new DeleteShortLinkRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LinksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6192,6 +8695,8 @@ catch (ApiException<DeleteShortLinkError> ex)
 **OnSuccess**: <code>[LinksResponse](src/AidellyAi/Models/LinksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteShortLinkError](src/AidellyAi/Errors/DeleteShortLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LinksResponse, DeleteShortLinkError&gt;&gt; DeleteShortLinkAsResult(DeleteShortLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6241,6 +8746,30 @@ catch (ApiException<ListShortLinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Links.ListShortLinksAsResult(new ListShortLinksRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6259,6 +8788,8 @@ catch (ApiException<ListShortLinksError> ex)
 **OnSuccess**: <code>[GenericListResponse](src/AidellyAi/Models/GenericListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListShortLinksError](src/AidellyAi/Errors/ListShortLinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericListResponse, ListShortLinksError&gt;&gt; ListShortLinksAsResult(ListShortLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6320,6 +8851,39 @@ catch (ApiException<CreateMediaUploadUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Media.CreateMediaUploadUrlAsResult(new CreateMediaUploadUrlRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new MediaUploadUrlRequest
+    {
+        FileName = "some example string",
+        ContentType = "some example string",
+        FileSize = 1,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MediaUploadEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6338,6 +8902,8 @@ catch (ApiException<CreateMediaUploadUrlError> ex)
 **OnSuccess**: <code>[MediaUploadEnvelope](src/AidellyAi/Models/MediaUploadEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateMediaUploadUrlError](src/AidellyAi/Errors/CreateMediaUploadUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MediaUploadEnvelope, CreateMediaUploadUrlError&gt;&gt; CreateMediaUploadUrlAsResult(CreateMediaUploadUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6392,6 +8958,34 @@ catch (ApiException<UploadMediaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Media.UploadMediaAsResult(new UploadMediaRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new MediaDirectUploadRequest { FileName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MediaDirectUploadEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6410,6 +9004,8 @@ catch (ApiException<UploadMediaError> ex)
 **OnSuccess**: <code>[MediaDirectUploadEnvelope](src/AidellyAi/Models/MediaDirectUploadEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UploadMediaError](src/AidellyAi/Errors/UploadMediaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MediaDirectUploadEnvelope, UploadMediaError&gt;&gt; UploadMediaAsResult(UploadMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6486,6 +9082,40 @@ catch (ApiException<CreatePhotoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Photos.CreatePhotoAsResult(new CreatePhotoOperationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new CreatePhotoRequest
+    {
+        AccountId = "accounts/12345/locations/67890",
+        SourceUrl = "https://example.com/storefront.jpg",
+        Category = Category.Exterior,
+        Description = "Front of the shop on Main Street",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePhotoResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6504,6 +9134,8 @@ catch (ApiException<CreatePhotoError> ex)
 **OnSuccess**: <code>[CreatePhotoResponse](src/AidellyAi/Models/CreatePhotoResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreatePhotoError](src/AidellyAi/Errors/CreatePhotoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePhotoResponse, CreatePhotoError&gt;&gt; CreatePhotoAsResult(CreatePhotoOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6563,6 +9195,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PostApprovals.ActionPostApprovalAsResult(new ActionPostApprovalRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new PostApprovalActionRequest { Action = ActionAidellyPublicPostApprovalsApi.Approve },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostsApprovalsResponseActionPostApproval
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6581,6 +9238,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PostsApprovalsResponseActionPostApproval](src/AidellyAi/Models/PostsApprovalsResponseActionPostApproval.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostsApprovalsResponseActionPostApproval, RawError&gt;&gt; ActionPostApprovalAsResult(ActionPostApprovalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6628,6 +9287,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PostApprovals.ListPendingApprovalsAsResult(new ListPendingApprovalsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostsApprovalsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6646,6 +9326,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PostsApprovalsResponse](src/AidellyAi/Models/PostsApprovalsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostsApprovalsResponse, RawError&gt;&gt; ListPendingApprovalsAsResult(ListPendingApprovalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6696,6 +9378,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PostApprovals.ListPostApprovalEventsAsResult(new ListPostApprovalEventsRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostsApprovalsEventsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6714,6 +9420,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PostsApprovalsEventsResponse](src/AidellyAi/Models/PostsApprovalsEventsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostsApprovalsEventsResponse, RawError&gt;&gt; ListPostApprovalEventsAsResult(ListPostApprovalEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6794,6 +9502,43 @@ catch (ApiException<BulkCreatePostsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.BulkCreatePostsAsResult(new BulkCreatePostsRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new PostsBulkRequest
+    {
+        Posts = [
+            new CreatePostRequest
+            {
+                Platform = Platform.Facebook,
+                Content = new Content { Text = "some example string" },
+            },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BulkPostsEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6812,6 +9557,8 @@ catch (ApiException<BulkCreatePostsError> ex)
 **OnSuccess**: <code>[BulkPostsEnvelope](src/AidellyAi/Models/BulkPostsEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[BulkCreatePostsError](src/AidellyAi/Errors/BulkCreatePostsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BulkPostsEnvelope, BulkCreatePostsError&gt;&gt; BulkCreatePostsAsResult(BulkCreatePostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6864,6 +9611,34 @@ catch (ApiException<CancelPostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.CancelPostAsResult(new CancelPostRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6882,6 +9657,8 @@ catch (ApiException<CancelPostError> ex)
 **OnSuccess**: <code>[PostEnvelope](src/AidellyAi/Models/PostEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CancelPostError](src/AidellyAi/Errors/CancelPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostEnvelope, CancelPostError&gt;&gt; CancelPostAsResult(CancelPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6944,6 +9721,38 @@ catch (ApiException<CreatePostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.CreatePostAsResult(new CreatePostOperationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new CreatePostRequest
+    {
+        Platform = Platform.Facebook,
+        Content = new Content { Text = "some example string" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6962,6 +9771,8 @@ catch (ApiException<CreatePostError> ex)
 **OnSuccess**: <code>[PostEnvelope](src/AidellyAi/Models/PostEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreatePostError](src/AidellyAi/Errors/CreatePostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostEnvelope, CreatePostError&gt;&gt; CreatePostAsResult(CreatePostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7015,6 +9826,35 @@ catch (ApiException<CreatePostCommentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.CreatePostCommentAsResult(new CreatePostCommentRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new PostsCommentsRequest { Text = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CommentEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7033,6 +9873,8 @@ catch (ApiException<CreatePostCommentError> ex)
 **OnSuccess**: <code>[CommentEnvelope](src/AidellyAi/Models/CommentEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreatePostCommentError](src/AidellyAi/Errors/CreatePostCommentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CommentEnvelope, CreatePostCommentError&gt;&gt; CreatePostCommentAsResult(CreatePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7086,6 +9928,35 @@ catch (ApiException<DeletePostCommentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.DeletePostCommentAsResult(new DeletePostCommentRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CommentId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostsCommentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7104,6 +9975,8 @@ catch (ApiException<DeletePostCommentError> ex)
 **OnSuccess**: <code>[PostsCommentsResponse](src/AidellyAi/Models/PostsCommentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeletePostCommentError](src/AidellyAi/Errors/DeletePostCommentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostsCommentsResponse, DeletePostCommentError&gt;&gt; DeletePostCommentAsResult(DeletePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7155,6 +10028,33 @@ catch (ApiException<GetPostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.GetPostAsResult(new GetPostRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7173,6 +10073,8 @@ catch (ApiException<GetPostError> ex)
 **OnSuccess**: <code>[PostEnvelope](src/AidellyAi/Models/PostEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetPostError](src/AidellyAi/Errors/GetPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostEnvelope, GetPostError&gt;&gt; GetPostAsResult(GetPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7226,6 +10128,33 @@ catch (ApiException<GetPostAnalyticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.GetPostAnalyticsAsResult(new GetPostAnalyticsRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostsAnalyticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7244,6 +10173,8 @@ catch (ApiException<GetPostAnalyticsError> ex)
 **OnSuccess**: <code>[PostsAnalyticsResponse](src/AidellyAi/Models/PostsAnalyticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetPostAnalyticsError](src/AidellyAi/Errors/GetPostAnalyticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostsAnalyticsResponse, GetPostAnalyticsError&gt;&gt; GetPostAnalyticsAsResult(GetPostAnalyticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7295,6 +10226,33 @@ catch (ApiException<ListPostCommentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.ListPostCommentsAsResult(new ListPostCommentsRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CommentListEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7313,6 +10271,8 @@ catch (ApiException<ListPostCommentsError> ex)
 **OnSuccess**: <code>[CommentListEnvelope](src/AidellyAi/Models/CommentListEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListPostCommentsError](src/AidellyAi/Errors/ListPostCommentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CommentListEnvelope, ListPostCommentsError&gt;&gt; ListPostCommentsAsResult(ListPostCommentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7365,6 +10325,34 @@ catch (ApiException<ListPostsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.ListPostsAsResult(new ListPostsRequest
+{
+    Platform = Platform.Linkedin,
+    Status = PostStatus.Scheduled,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostListEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7383,6 +10371,8 @@ catch (ApiException<ListPostsError> ex)
 **OnSuccess**: <code>[PostListEnvelope](src/AidellyAi/Models/PostListEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListPostsError](src/AidellyAi/Errors/ListPostsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostListEnvelope, ListPostsError&gt;&gt; ListPostsAsResult(ListPostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7436,6 +10426,35 @@ catch (ApiException<UpdatePostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.UpdatePostAsResult(new UpdatePostRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new Dictionary<string, JsonElement>(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7454,6 +10473,8 @@ catch (ApiException<UpdatePostError> ex)
 **OnSuccess**: <code>[PostEnvelope](src/AidellyAi/Models/PostEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdatePostError](src/AidellyAi/Errors/UpdatePostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostEnvelope, UpdatePostError&gt;&gt; UpdatePostAsResult(UpdatePostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7508,6 +10529,36 @@ catch (ApiException<UpdatePostCommentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Posts.UpdatePostCommentAsResult(new UpdatePostCommentRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CommentId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new PostsCommentsRequestUpdatePostComment { Text = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CommentEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelopeAidellyPublicPostsApi(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelopeAidellyPublicPostsApi
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7526,6 +10577,8 @@ catch (ApiException<UpdatePostCommentError> ex)
 **OnSuccess**: <code>[CommentEnvelope](src/AidellyAi/Models/CommentEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdatePostCommentError](src/AidellyAi/Errors/UpdatePostCommentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CommentEnvelope, UpdatePostCommentError&gt;&gt; UpdatePostCommentAsResult(UpdatePostCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7578,6 +10631,30 @@ catch (ApiException<ListPromptsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Prompts.ListPromptsAsResult(new ListPromptsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7596,6 +10673,8 @@ catch (ApiException<ListPromptsError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListPromptsError](src/AidellyAi/Errors/ListPromptsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListPromptsError&gt;&gt; ListPromptsAsResult(ListPromptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7652,6 +10731,38 @@ catch (ApiException<RunPromptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Prompts.RunPromptAsResult(new RunPromptRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new PromptsRunRequest
+    {
+        InputValues = new Dictionary<string, InputValues> { ["key"] = "some example string" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7670,6 +10781,8 @@ catch (ApiException<RunPromptError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RunPromptError](src/AidellyAi/Errors/RunPromptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, RunPromptError&gt;&gt; RunPromptAsResult(RunPromptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7737,6 +10850,44 @@ catch (ApiException<AddQueueItemsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.AddQueueItemsAsResult(new AddQueueItemsRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new QueuesItemsRequest
+    {
+        Items = [
+            new Item
+            {
+                ContentType = ContentTypeAidellyPublicQueuesApi.GeneratedContent,
+                ContentId = "some example string",
+            },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type QueuesItemsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7755,6 +10906,8 @@ catch (ApiException<AddQueueItemsError> ex)
 **OnSuccess**: <code>[QueuesItemsResponse](src/AidellyAi/Models/QueuesItemsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[AddQueueItemsError](src/AidellyAi/Errors/AddQueueItemsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;QueuesItemsResponse, AddQueueItemsError&gt;&gt; AddQueueItemsAsResult(AddQueueItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7812,6 +10965,38 @@ catch (ApiException<CreateQueueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.CreateQueueAsResult(new CreateQueueRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new QueuesRequest
+    {
+        Name = "some example string",
+        Slots = [new SlotQueuesRequest { Weekday = 1, Hour = 1, Minute = 1 }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type QueuesResponseCreateQueue
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7830,6 +11015,8 @@ catch (ApiException<CreateQueueError> ex)
 **OnSuccess**: <code>[QueuesResponseCreateQueue](src/AidellyAi/Models/QueuesResponseCreateQueue.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateQueueError](src/AidellyAi/Errors/CreateQueueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;QueuesResponseCreateQueue, CreateQueueError&gt;&gt; CreateQueueAsResult(CreateQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7879,6 +11066,30 @@ catch (ApiException<ListQueuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.ListQueuesAsResult(new ListQueuesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type QueuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7897,6 +11108,8 @@ catch (ApiException<ListQueuesError> ex)
 **OnSuccess**: <code>[QueuesResponse](src/AidellyAi/Models/QueuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListQueuesError](src/AidellyAi/Errors/ListQueuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;QueuesResponse, ListQueuesError&gt;&gt; ListQueuesAsResult(ListQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7959,6 +11172,38 @@ catch (ApiException<CreateReportLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReportLinks.CreateReportLinkAsResult(new CreateReportLinkRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new ReportLinksRequest
+    {
+        ReportId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        Mode = ModeReportLinksRequest.Snapshot,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportLinksResponseCreateReportLink
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7977,6 +11222,8 @@ catch (ApiException<CreateReportLinkError> ex)
 **OnSuccess**: <code>[ReportLinksResponseCreateReportLink](src/AidellyAi/Models/ReportLinksResponseCreateReportLink.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateReportLinkError](src/AidellyAi/Errors/CreateReportLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportLinksResponseCreateReportLink, CreateReportLinkError&gt;&gt; CreateReportLinkAsResult(CreateReportLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8027,6 +11274,30 @@ catch (ApiException<ListReportLinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReportLinks.ListReportLinksAsResult(new ListReportLinksRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportLinksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8045,6 +11316,8 @@ catch (ApiException<ListReportLinksError> ex)
 **OnSuccess**: <code>[ReportLinksResponse](src/AidellyAi/Models/ReportLinksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListReportLinksError](src/AidellyAi/Errors/ListReportLinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportLinksResponse, ListReportLinksError&gt;&gt; ListReportLinksAsResult(ListReportLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8097,6 +11370,34 @@ catch (ApiException<RevokeReportLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReportLinks.RevokeReportLinkAsResult(new RevokeReportLinkRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportLinksResponseRevokeReportLink
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8115,6 +11416,8 @@ catch (ApiException<RevokeReportLinkError> ex)
 **OnSuccess**: <code>[ReportLinksResponseRevokeReportLink](src/AidellyAi/Models/ReportLinksResponseRevokeReportLink.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RevokeReportLinkError](src/AidellyAi/Errors/RevokeReportLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportLinksResponseRevokeReportLink, RevokeReportLinkError&gt;&gt; RevokeReportLinkAsResult(RevokeReportLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8176,6 +11479,39 @@ catch (ApiException<CreateReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.CreateReportAsResult(new CreateReportRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new ReportsRequest
+    {
+        Title = "some example string",
+        DateRangeStart = DateTimeOffset.Parse("2024-01-15T00:00:00Z"),
+        DateRangeEnd = DateTimeOffset.Parse("2024-01-15T00:00:00Z"),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportsResponseWithDataAsDataReportsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8194,6 +11530,8 @@ catch (ApiException<CreateReportError> ex)
 **OnSuccess**: <code>[ReportsResponseWithDataAsDataReportsResponse](src/AidellyAi/Models/ReportsResponseWithDataAsDataReportsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateReportError](src/AidellyAi/Errors/CreateReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportsResponseWithDataAsDataReportsResponse, CreateReportError&gt;&gt; CreateReportAsResult(CreateReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8251,6 +11589,39 @@ catch (ApiException<CreateReportScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.CreateReportScheduleAsResult(new CreateReportScheduleRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new ReportsSchedulesRequest
+    {
+        ReportId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        Cadence = CadenceReportsSchedulesRequest.Daily,
+        RecipientEmails = ["user@example.com"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportsSchedulesResponseCreateReportSchedule
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8269,6 +11640,8 @@ catch (ApiException<CreateReportScheduleError> ex)
 **OnSuccess**: <code>[ReportsSchedulesResponseCreateReportSchedule](src/AidellyAi/Models/ReportsSchedulesResponseCreateReportSchedule.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateReportScheduleError](src/AidellyAi/Errors/CreateReportScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportsSchedulesResponseCreateReportSchedule, CreateReportScheduleError&gt;&gt; CreateReportScheduleAsResult(CreateReportScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8321,6 +11694,34 @@ catch (ApiException<DeleteReportScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.DeleteReportScheduleAsResult(new DeleteReportScheduleRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportsSchedulesResponseDeleteReportSchedule
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8339,6 +11740,8 @@ catch (ApiException<DeleteReportScheduleError> ex)
 **OnSuccess**: <code>[ReportsSchedulesResponseDeleteReportSchedule](src/AidellyAi/Models/ReportsSchedulesResponseDeleteReportSchedule.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteReportScheduleError](src/AidellyAi/Errors/DeleteReportScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportsSchedulesResponseDeleteReportSchedule, DeleteReportScheduleError&gt;&gt; DeleteReportScheduleAsResult(DeleteReportScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8390,6 +11793,33 @@ catch (ApiException<GetReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.GetReportAsResult(new GetReportRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportsResponseWithDataAsDataReportsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8408,6 +11838,8 @@ catch (ApiException<GetReportError> ex)
 **OnSuccess**: <code>[ReportsResponseWithDataAsDataReportsResponse](src/AidellyAi/Models/ReportsResponseWithDataAsDataReportsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetReportError](src/AidellyAi/Errors/GetReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportsResponseWithDataAsDataReportsResponse, GetReportError&gt;&gt; GetReportAsResult(GetReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8459,6 +11891,33 @@ catch (ApiException<GetReportScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.GetReportScheduleAsResult(new GetReportScheduleRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportsSchedulesResponseGetReportSchedule
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8477,6 +11936,8 @@ catch (ApiException<GetReportScheduleError> ex)
 **OnSuccess**: <code>[ReportsSchedulesResponseGetReportSchedule](src/AidellyAi/Models/ReportsSchedulesResponseGetReportSchedule.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetReportScheduleError](src/AidellyAi/Errors/GetReportScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportsSchedulesResponseGetReportSchedule, GetReportScheduleError&gt;&gt; GetReportScheduleAsResult(GetReportScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8525,6 +11986,30 @@ catch (ApiException<ListReportSchedulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.ListReportSchedulesAsResult(new ListReportSchedulesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportsSchedulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8543,6 +12028,8 @@ catch (ApiException<ListReportSchedulesError> ex)
 **OnSuccess**: <code>[ReportsSchedulesResponse](src/AidellyAi/Models/ReportsSchedulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListReportSchedulesError](src/AidellyAi/Errors/ListReportSchedulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportsSchedulesResponse, ListReportSchedulesError&gt;&gt; ListReportSchedulesAsResult(ListReportSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8591,6 +12078,30 @@ catch (ApiException<ListReportsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.ListReportsAsResult(new ListReportsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8609,6 +12120,8 @@ catch (ApiException<ListReportsError> ex)
 **OnSuccess**: <code>[ReportsResponse](src/AidellyAi/Models/ReportsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListReportsError](src/AidellyAi/Errors/ListReportsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportsResponse, ListReportsError&gt;&gt; ListReportsAsResult(ListReportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8662,6 +12175,35 @@ catch (ApiException<UpdateReportScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.UpdateReportScheduleAsResult(new UpdateReportScheduleRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new ReportsSchedulesRequestUpdateReportSchedule(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportsSchedulesResponseUpdateReportSchedule
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8680,6 +12222,8 @@ catch (ApiException<UpdateReportScheduleError> ex)
 **OnSuccess**: <code>[ReportsSchedulesResponseUpdateReportSchedule](src/AidellyAi/Models/ReportsSchedulesResponseUpdateReportSchedule.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateReportScheduleError](src/AidellyAi/Errors/UpdateReportScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportsSchedulesResponseUpdateReportSchedule, UpdateReportScheduleError&gt;&gt; UpdateReportScheduleAsResult(UpdateReportScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8743,6 +12287,39 @@ catch (ApiException<CreateRepurposeJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repurpose.CreateRepurposeJobAsResult(new CreateRepurposeJobOperationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new CreateRepurposeJobRequest
+    {
+        SourceType = RepurposeSourceType.Url,
+        Medium = RepurposeMedium.Twitter,
+        Shape = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RepurposeJobEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8761,6 +12338,8 @@ catch (ApiException<CreateRepurposeJobError> ex)
 **OnSuccess**: <code>[RepurposeJobEnvelope](src/AidellyAi/Models/RepurposeJobEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateRepurposeJobError](src/AidellyAi/Errors/CreateRepurposeJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RepurposeJobEnvelope, CreateRepurposeJobError&gt;&gt; CreateRepurposeJobAsResult(CreateRepurposeJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8812,6 +12391,33 @@ catch (ApiException<GetRepurposeJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repurpose.GetRepurposeJobAsResult(new GetRepurposeJobRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RepurposeJobEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8830,6 +12436,8 @@ catch (ApiException<GetRepurposeJobError> ex)
 **OnSuccess**: <code>[RepurposeJobEnvelope](src/AidellyAi/Models/RepurposeJobEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetRepurposeJobError](src/AidellyAi/Errors/GetRepurposeJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RepurposeJobEnvelope, GetRepurposeJobError&gt;&gt; GetRepurposeJobAsResult(GetRepurposeJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8878,6 +12486,30 @@ catch (ApiException<ListRepurposeJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repurpose.ListRepurposeJobsAsResult(new ListRepurposeJobsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RepurposeJobListEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8896,6 +12528,8 @@ catch (ApiException<ListRepurposeJobsError> ex)
 **OnSuccess**: <code>[RepurposeJobListEnvelope](src/AidellyAi/Models/RepurposeJobListEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListRepurposeJobsError](src/AidellyAi/Errors/ListRepurposeJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RepurposeJobListEnvelope, ListRepurposeJobsError&gt;&gt; ListRepurposeJobsAsResult(ListRepurposeJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8952,6 +12586,34 @@ catch (ApiException<CancelScheduledPostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledPosts.CancelScheduledPostAsResult(new CancelScheduledPostRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledPostsResponseCancelScheduledPost
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8970,6 +12632,8 @@ catch (ApiException<CancelScheduledPostError> ex)
 **OnSuccess**: <code>[ScheduledPostsResponseCancelScheduledPost](src/AidellyAi/Models/ScheduledPostsResponseCancelScheduledPost.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CancelScheduledPostError](src/AidellyAi/Errors/CancelScheduledPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledPostsResponseCancelScheduledPost, CancelScheduledPostError&gt;&gt; CancelScheduledPostAsResult(CancelScheduledPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9032,6 +12696,39 @@ catch (ApiException<CreateScheduledPostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledPosts.CreateScheduledPostAsResult(new CreateScheduledPostOperationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new CreateScheduledPostRequest
+    {
+        Platform = "some example string",
+        ScheduledAt = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+        Payload = new Dictionary<string, JsonElement>(),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledPostsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9050,6 +12747,8 @@ catch (ApiException<CreateScheduledPostError> ex)
 **OnSuccess**: <code>[ScheduledPostsResponse](src/AidellyAi/Models/ScheduledPostsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateScheduledPostError](src/AidellyAi/Errors/CreateScheduledPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledPostsResponse, CreateScheduledPostError&gt;&gt; CreateScheduledPostAsResult(CreateScheduledPostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9101,6 +12800,33 @@ catch (ApiException<GetScheduledPostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledPosts.GetScheduledPostAsResult(new GetScheduledPostRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledPostsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9119,6 +12845,8 @@ catch (ApiException<GetScheduledPostError> ex)
 **OnSuccess**: <code>[ScheduledPostsResponse](src/AidellyAi/Models/ScheduledPostsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetScheduledPostError](src/AidellyAi/Errors/GetScheduledPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledPostsResponse, GetScheduledPostError&gt;&gt; GetScheduledPostAsResult(GetScheduledPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9168,6 +12896,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledPosts.ListScheduledPostsAsResult(new ListScheduledPostsRequest
+{
+    Platform = Platform.Linkedin,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PostListEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9186,6 +12938,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PostListEnvelope](src/AidellyAi/Models/PostListEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PostListEnvelope, RawError&gt;&gt; ListScheduledPostsAsResult(ListScheduledPostsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9236,6 +12990,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledPosts.UpdateScheduledPostAsResult(new UpdateScheduledPostOperationRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new UpdateScheduledPostRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledPostsResponseUpdateScheduledPost
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9254,6 +13034,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ScheduledPostsResponseUpdateScheduledPost](src/AidellyAi/Models/ScheduledPostsResponseUpdateScheduledPost.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AidellyAi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledPostsResponseUpdateScheduledPost, RawError&gt;&gt; UpdateScheduledPostAsResult(UpdateScheduledPostOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9312,6 +13094,34 @@ catch (ApiException<CreateTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.CreateTaskAsResult(new CreateTaskRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new TasksRequest { Title = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TaskEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9330,6 +13140,8 @@ catch (ApiException<CreateTaskError> ex)
 **OnSuccess**: <code>[TaskEnvelope](src/AidellyAi/Models/TaskEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateTaskError](src/AidellyAi/Errors/CreateTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TaskEnvelope, CreateTaskError&gt;&gt; CreateTaskAsResult(CreateTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9382,6 +13194,34 @@ catch (ApiException<DeleteTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.DeleteTaskAsResult(new DeleteTaskRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TasksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9400,6 +13240,8 @@ catch (ApiException<DeleteTaskError> ex)
 **OnSuccess**: <code>[TasksResponse](src/AidellyAi/Models/TasksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteTaskError](src/AidellyAi/Errors/DeleteTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TasksResponse, DeleteTaskError&gt;&gt; DeleteTaskAsResult(DeleteTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9451,6 +13293,33 @@ catch (ApiException<GetTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.GetTaskAsResult(new GetTaskRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TaskEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9469,6 +13338,8 @@ catch (ApiException<GetTaskError> ex)
 **OnSuccess**: <code>[TaskEnvelope](src/AidellyAi/Models/TaskEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetTaskError](src/AidellyAi/Errors/GetTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TaskEnvelope, GetTaskError&gt;&gt; GetTaskAsResult(GetTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9526,6 +13397,30 @@ catch (ApiException<ListTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.ListTasksAsResult(new ListTasksRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TaskListEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9544,6 +13439,8 @@ catch (ApiException<ListTasksError> ex)
 **OnSuccess**: <code>[TaskListEnvelope](src/AidellyAi/Models/TaskListEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListTasksError](src/AidellyAi/Errors/ListTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TaskListEnvelope, ListTasksError&gt;&gt; ListTasksAsResult(ListTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9597,6 +13494,35 @@ catch (ApiException<UpdateTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.UpdateTaskAsResult(new UpdateTaskRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new TasksRequestUpdateTask(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TaskEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9615,6 +13541,8 @@ catch (ApiException<UpdateTaskError> ex)
 **OnSuccess**: <code>[TaskEnvelope](src/AidellyAi/Models/TaskEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateTaskError](src/AidellyAi/Errors/UpdateTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TaskEnvelope, UpdateTaskError&gt;&gt; UpdateTaskAsResult(UpdateTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9670,6 +13598,30 @@ catch (ApiException<GetAiCreditBalanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Usage.GetAiCreditBalanceAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AiCreditBalanceEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -9678,6 +13630,8 @@ catch (ApiException<GetAiCreditBalanceError> ex)
 **OnSuccess**: <code>[AiCreditBalanceEnvelope](src/AidellyAi/Models/AiCreditBalanceEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetAiCreditBalanceError](src/AidellyAi/Errors/GetAiCreditBalanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AiCreditBalanceEnvelope, GetAiCreditBalanceError&gt;&gt; GetAiCreditBalanceAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9726,6 +13680,30 @@ catch (ApiException<GetUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Usage.GetUsageAsResult(new GetUsageRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9744,6 +13722,8 @@ catch (ApiException<GetUsageError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetUsageError](src/AidellyAi/Errors/GetUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, GetUsageError&gt;&gt; GetUsageAsResult(GetUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9797,6 +13777,30 @@ catch (ApiException<ListViralTrendsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ViralTrends.ListViralTrendsAsResult(new ListViralTrendsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenericListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9815,6 +13819,8 @@ catch (ApiException<ListViralTrendsError> ex)
 **OnSuccess**: <code>[GenericListResponse](src/AidellyAi/Models/GenericListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListViralTrendsError](src/AidellyAi/Errors/ListViralTrendsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenericListResponse, ListViralTrendsError&gt;&gt; ListViralTrendsAsResult(ListViralTrendsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9871,6 +13877,34 @@ catch (ApiException<CreateWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.CreateWebhookAsResult(new CreateWebhookOperationRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new CreateWebhookRequest { Url = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhookEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9889,6 +13923,8 @@ catch (ApiException<CreateWebhookError> ex)
 **OnSuccess**: <code>[WebhookEnvelope](src/AidellyAi/Models/WebhookEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateWebhookError](src/AidellyAi/Errors/CreateWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhookEnvelope, CreateWebhookError&gt;&gt; CreateWebhookAsResult(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9941,6 +13977,34 @@ catch (ApiException<DeleteWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.DeleteWebhookAsResult(new DeleteWebhookRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9959,6 +14023,8 @@ catch (ApiException<DeleteWebhookError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteWebhookError](src/AidellyAi/Errors/DeleteWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, DeleteWebhookError&gt;&gt; DeleteWebhookAsResult(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10020,6 +14086,33 @@ catch (ApiException<ListWebhookDeliveriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.ListWebhookDeliveriesAsResult(new ListWebhookDeliveriesRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhooksDeliveriesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10038,6 +14131,8 @@ catch (ApiException<ListWebhookDeliveriesError> ex)
 **OnSuccess**: <code>[WebhooksDeliveriesResponse](src/AidellyAi/Models/WebhooksDeliveriesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListWebhookDeliveriesError](src/AidellyAi/Errors/ListWebhookDeliveriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhooksDeliveriesResponse, ListWebhookDeliveriesError&gt;&gt; ListWebhookDeliveriesAsResult(ListWebhookDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10086,6 +14181,30 @@ catch (ApiException<ListWebhooksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.ListWebhooksAsResult(new ListWebhooksRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10104,6 +14223,8 @@ catch (ApiException<ListWebhooksError> ex)
 **OnSuccess**: <code>[UsageEnvelope](src/AidellyAi/Models/UsageEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListWebhooksError](src/AidellyAi/Errors/ListWebhooksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageEnvelope, ListWebhooksError&gt;&gt; ListWebhooksAsResult(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10160,6 +14281,30 @@ catch (ApiException<GetWhiteLabelConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WhiteLabel.GetWhiteLabelConfigAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WhiteLabelConfigEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -10168,6 +14313,8 @@ catch (ApiException<GetWhiteLabelConfigError> ex)
 **OnSuccess**: <code>[WhiteLabelConfigEnvelope](src/AidellyAi/Models/WhiteLabelConfigEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetWhiteLabelConfigError](src/AidellyAi/Errors/GetWhiteLabelConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WhiteLabelConfigEnvelope, GetWhiteLabelConfigError&gt;&gt; GetWhiteLabelConfigAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10220,6 +14367,34 @@ catch (ApiException<UpdateWhiteLabelConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WhiteLabel.UpdateWhiteLabelConfigAsResult(new UpdateWhiteLabelConfigRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new WhiteLabelRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WhiteLabelConfigEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10238,6 +14413,8 @@ catch (ApiException<UpdateWhiteLabelConfigError> ex)
 **OnSuccess**: <code>[WhiteLabelConfigEnvelope](src/AidellyAi/Models/WhiteLabelConfigEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateWhiteLabelConfigError](src/AidellyAi/Errors/UpdateWhiteLabelConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WhiteLabelConfigEnvelope, UpdateWhiteLabelConfigError&gt;&gt; UpdateWhiteLabelConfigAsResult(UpdateWhiteLabelConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10294,6 +14471,34 @@ catch (ApiException<CreateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.CreateWorkspaceAsResult(new CreateWorkspaceRequest
+{
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new WorkspacesRequest { Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10312,6 +14517,8 @@ catch (ApiException<CreateWorkspaceError> ex)
 **OnSuccess**: <code>[WorkspacesResponse](src/AidellyAi/Models/WorkspacesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[CreateWorkspaceError](src/AidellyAi/Errors/CreateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesResponse, CreateWorkspaceError&gt;&gt; CreateWorkspaceAsResult(CreateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10365,6 +14572,35 @@ catch (ApiException<DeleteWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.DeleteWorkspaceAsResult(new DeleteWorkspaceRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ConfirmName = "some example string",
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesResponseDeleteWorkspace
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10383,6 +14619,8 @@ catch (ApiException<DeleteWorkspaceError> ex)
 **OnSuccess**: <code>[WorkspacesResponseDeleteWorkspace](src/AidellyAi/Models/WorkspacesResponseDeleteWorkspace.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkspaceError](src/AidellyAi/Errors/DeleteWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesResponseDeleteWorkspace, DeleteWorkspaceError&gt;&gt; DeleteWorkspaceAsResult(DeleteWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10441,6 +14679,30 @@ catch (ApiException<GetAgencyOverviewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.GetAgencyOverviewAsResult(new GetAgencyOverviewRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgencyOverviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10459,6 +14721,8 @@ catch (ApiException<GetAgencyOverviewError> ex)
 **OnSuccess**: <code>[AgencyOverviewResponse](src/AidellyAi/Models/AgencyOverviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetAgencyOverviewError](src/AidellyAi/Errors/GetAgencyOverviewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgencyOverviewResponse, GetAgencyOverviewError&gt;&gt; GetAgencyOverviewAsResult(GetAgencyOverviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10510,6 +14774,33 @@ catch (ApiException<GetWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.GetWorkspaceAsResult(new GetWorkspaceRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesResponseGetWorkspace
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10528,6 +14819,8 @@ catch (ApiException<GetWorkspaceError> ex)
 **OnSuccess**: <code>[WorkspacesResponseGetWorkspace](src/AidellyAi/Models/WorkspacesResponseGetWorkspace.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[GetWorkspaceError](src/AidellyAi/Errors/GetWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesResponseGetWorkspace, GetWorkspaceError&gt;&gt; GetWorkspaceAsResult(GetWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10581,6 +14874,35 @@ catch (ApiException<InviteWorkspaceMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.InviteWorkspaceMemberAsResult(new InviteWorkspaceMemberRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new WorkspacesInvitationsRequest { Email = "user@example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesInvitationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10599,6 +14921,8 @@ catch (ApiException<InviteWorkspaceMemberError> ex)
 **OnSuccess**: <code>[WorkspacesInvitationsResponse](src/AidellyAi/Models/WorkspacesInvitationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[InviteWorkspaceMemberError](src/AidellyAi/Errors/InviteWorkspaceMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesInvitationsResponse, InviteWorkspaceMemberError&gt;&gt; InviteWorkspaceMemberAsResult(InviteWorkspaceMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10650,6 +14974,33 @@ catch (ApiException<ListWorkspaceMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.ListWorkspaceMembersAsResult(new ListWorkspaceMembersRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10668,6 +15019,8 @@ catch (ApiException<ListWorkspaceMembersError> ex)
 **OnSuccess**: <code>[WorkspacesMembersResponse](src/AidellyAi/Models/WorkspacesMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListWorkspaceMembersError](src/AidellyAi/Errors/ListWorkspaceMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesMembersResponse, ListWorkspaceMembersError&gt;&gt; ListWorkspaceMembersAsResult(ListWorkspaceMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10719,6 +15072,30 @@ catch (ApiException<ListWorkspacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.ListWorkspacesAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -10727,6 +15104,8 @@ catch (ApiException<ListWorkspacesError> ex)
 **OnSuccess**: <code>[WorkspacesEnvelope](src/AidellyAi/Models/WorkspacesEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[ListWorkspacesError](src/AidellyAi/Errors/ListWorkspacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesEnvelope, ListWorkspacesError&gt;&gt; ListWorkspacesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10780,6 +15159,35 @@ catch (ApiException<RemoveWorkspaceMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.RemoveWorkspaceMemberAsResult(new RemoveWorkspaceMemberRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    UserId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesMembersResponseRemoveWorkspaceMember
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10798,6 +15206,8 @@ catch (ApiException<RemoveWorkspaceMemberError> ex)
 **OnSuccess**: <code>[WorkspacesMembersResponseRemoveWorkspaceMember](src/AidellyAi/Models/WorkspacesMembersResponseRemoveWorkspaceMember.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RemoveWorkspaceMemberError](src/AidellyAi/Errors/RemoveWorkspaceMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesMembersResponseRemoveWorkspaceMember, RemoveWorkspaceMemberError&gt;&gt; RemoveWorkspaceMemberAsResult(RemoveWorkspaceMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10854,6 +15264,38 @@ catch (ApiException<RevokeWorkspaceInvitationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.RevokeWorkspaceInvitationAsResult(new RevokeWorkspaceInvitationRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new WorkspacesInvitationsRequestRevokeWorkspaceInvitation
+    {
+        InvitationId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesInvitationsResponseRevokeWorkspaceInvitation
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10872,6 +15314,8 @@ catch (ApiException<RevokeWorkspaceInvitationError> ex)
 **OnSuccess**: <code>[WorkspacesInvitationsResponseRevokeWorkspaceInvitation](src/AidellyAi/Models/WorkspacesInvitationsResponseRevokeWorkspaceInvitation.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[RevokeWorkspaceInvitationError](src/AidellyAi/Errors/RevokeWorkspaceInvitationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesInvitationsResponseRevokeWorkspaceInvitation, RevokeWorkspaceInvitationError&gt;&gt; RevokeWorkspaceInvitationAsResult(RevokeWorkspaceInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10925,6 +15369,35 @@ catch (ApiException<UpdateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.UpdateWorkspaceAsResult(new UpdateWorkspaceRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new WorkspacesRequestUpdateWorkspace(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesResponseUpdateWorkspace
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10943,6 +15416,8 @@ catch (ApiException<UpdateWorkspaceError> ex)
 **OnSuccess**: <code>[WorkspacesResponseUpdateWorkspace](src/AidellyAi/Models/WorkspacesResponseUpdateWorkspace.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkspaceError](src/AidellyAi/Errors/UpdateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesResponseUpdateWorkspace, UpdateWorkspaceError&gt;&gt; UpdateWorkspaceAsResult(UpdateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11000,6 +15475,39 @@ catch (ApiException<UpdateWorkspaceMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.UpdateWorkspaceMemberAsResult(new UpdateWorkspaceMemberRequest
+{
+    WorkspaceId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "order-123:create-post:v1",
+    Body = new WorkspacesMembersRequest
+    {
+        UserId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        Role = Role.Owner,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspacesMembersResponseUpdateWorkspaceMember
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorEnvelope(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorEnvelope
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11018,6 +15526,8 @@ catch (ApiException<UpdateWorkspaceMemberError> ex)
 **OnSuccess**: <code>[WorkspacesMembersResponseUpdateWorkspaceMember](src/AidellyAi/Models/WorkspacesMembersResponseUpdateWorkspaceMember.cs)</code>
 
 **OnError**: <code>[ApiException](src/AidellyAi/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkspaceMemberError](src/AidellyAi/Errors/UpdateWorkspaceMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspacesMembersResponseUpdateWorkspaceMember, UpdateWorkspaceMemberError&gt;&gt; UpdateWorkspaceMemberAsResult(UpdateWorkspaceMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

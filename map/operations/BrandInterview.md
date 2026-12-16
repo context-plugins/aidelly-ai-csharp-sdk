@@ -12,6 +12,7 @@ Accessor: `client.BrandInterview` · Source: `src/AidellyAi/Api/BrandInterview.c
 - **Signature**: `GenerateBrandInterviewQuestions(GenerateBrandInterviewQuestionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`
 - **Returns**: `IdeasInterviewQuestionsResponse`
+- **Result**: `Task<ApiResult<IdeasInterviewQuestionsResponse, RawError>> GenerateBrandInterviewQuestionsAsResult(GenerateBrandInterviewQuestionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

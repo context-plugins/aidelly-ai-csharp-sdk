@@ -6,8 +6,9 @@ namespace AidellyAi.Models;
 
 public record WhiteLabelConfigEnvelope
 {
+    [JsonInclude]
     [JsonPropertyName("success")]
-    public bool Success { get; } = true;
+    public bool Success { get; private init; } = true;
 
     [JsonPropertyName("data")]
     public required WhiteLabelConfig Data

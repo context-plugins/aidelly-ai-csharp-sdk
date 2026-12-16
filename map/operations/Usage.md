@@ -11,6 +11,7 @@ Accessor: `client.Usage` · Source: `src/AidellyAi/Api/Usage.cs` · 2 operations
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetAiCreditBalance(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AiCreditBalanceEnvelope`
+- **Result**: `Task<ApiResult<AiCreditBalanceEnvelope, GetAiCreditBalanceError>> GetAiCreditBalanceAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAiCreditBalanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.Usage` · Source: `src/AidellyAi/Api/Usage.cs` · 2 operations
 - **Signature**: `GetUsage(GetUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `UsageEnvelope`
+- **Result**: `Task<ApiResult<UsageEnvelope, GetUsageError>> GetUsageAsResult(GetUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

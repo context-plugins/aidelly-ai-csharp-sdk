@@ -12,6 +12,7 @@ Accessor: `client.ReportLinks` · Source: `src/AidellyAi/Api/ReportLinks.cs` · 
 - **Signature**: `CreateReportLink(CreateReportLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdempotencyKey`, `Body`
 - **Returns**: `ReportLinksResponseCreateReportLink`
+- **Result**: `Task<ApiResult<ReportLinksResponseCreateReportLink, CreateReportLinkError>> CreateReportLinkAsResult(CreateReportLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReportLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.ReportLinks` · Source: `src/AidellyAi/Api/ReportLinks.cs` · 
 - **Signature**: `ListReportLinks(ListReportLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `mode` ← `Mode`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ReportLinksResponse`
+- **Result**: `Task<ApiResult<ReportLinksResponse, ListReportLinksError>> ListReportLinksAsResult(ListReportLinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReportLinksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.ReportLinks` · Source: `src/AidellyAi/Api/ReportLinks.cs` · 
 - **Signature**: `RevokeReportLink(RevokeReportLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `IdempotencyKey`
 - **Returns**: `ReportLinksResponseRevokeReportLink`
+- **Result**: `Task<ApiResult<ReportLinksResponseRevokeReportLink, RevokeReportLinkError>> RevokeReportLinkAsResult(RevokeReportLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeReportLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorEnvelope([NotNullWhen(true)] out ErrorEnvelope? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
